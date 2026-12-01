@@ -123,7 +123,7 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a><a href="#no-15">15</a><a href="#no-16">16</a><a href="#no-17">17</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4a">4a</a><a href="#no-4b">4b</a><a href="#no-4c">4c</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a><a href="#no-15">15</a><a href="#no-16">16</a><a href="#no-17">17</a></nav>
   <div class="intro"><p><i>Matriks berukuran \(m\times n\) memiliki \(m\) baris dan \(n\) kolom. Penjumlahan dan pengurangan \(A\pm B\) hanya terdefinisi bila \(A\) dan \(B\) berukuran sama, dan dikerjakan entri demi entri. Perkalian \(AB\) hanya terdefinisi bila banyak kolom \(A\) sama dengan banyak baris \(B\): jika \(A\) berukuran \(m\times n\) dan \(B\) berukuran \(n\times p\), maka \(AB\) berukuran \(m\times p\) dengan \((AB)_{ij}=\sum_{k=1}^{n}a_{ik}b_{kj}\). Pada umumnya \(AB\neq BA\). Transpos \(A^T\) diperoleh dengan menukar baris dan kolom, sehingga \((A^T)_{ij}=a_{ji}\) dan ukuran \(m\times n\) menjadi \(n\times m\). Trace matriks persegi adalah jumlah entri diagonal utamanya, \(\tr(A)=\sum_i a_{ii}\).</i></p></div>
 
   <article class="soal" id="no-1">
@@ -163,11 +163,26 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-4">
-    <div class="soal-head"><h2>No. 4</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Carilah matriks \(A\) berukuran \(4\times 4\), yang anggotanya memenuhi syarat yang ditentukan
-    <ol type="a"><li><p>\(a_{ij}=i+j\)</p></li><li><p>\(a_{ij}=i^{j-1}\)</p></li><li><p>\(a_{ij}=\begin{cases} 1, &amp; |i-j|&gt;1 \\ -1, &amp; |i-j|\leq 1 \end{cases}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Entri \(a_{ij}\) terletak pada baris ke-\(i\) dan kolom ke-\(j\). Substitusikan \(i=1,2,3,4\) dan \(j=1,2,3,4\) ke dalam aturan, lalu susun hasilnya baris demi baris.</div>
+  <article class="soal" id="no-4a">
+    <div class="soal-head"><h2>No. 4a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Carilah matriks \(A\) berukuran \(4\times 4\), yang anggotanya memenuhi syarat yang ditentukan</p>
+<p>\(a_{ij}=i+j\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4b">
+    <div class="soal-head"><h2>No. 4b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Carilah matriks \(A\) berukuran \(4\times 4\), yang anggotanya memenuhi syarat yang ditentukan</p>
+<p>\(a_{ij}=i^{j-1}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4c">
+    <div class="soal-head"><h2>No. 4c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Carilah matriks \(A\) berukuran \(4\times 4\), yang anggotanya memenuhi syarat yang ditentukan</p>
+<p>\(a_{ij}=\begin{cases} 1, &amp; |i-j|&gt;1 \\ -1, &amp; |i-j|\leq 1 \end{cases}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
@@ -352,7 +367,7 @@ footer { font-size: 13px; color: var(--muted); }
     if (!umum || soal.querySelector(".langkah")) return true;
     const prog = soal.querySelector(".progres");
     try {
-      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "bahas", kode: kodeAktif, subbab: SUB, dev: devId(), no: Number(soal.id.replace("no-", "")) }) });
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "bahas", kode: kodeAktif, subbab: SUB, dev: devId(), no: soal.id.replace("no-", "") }) });
       const r = await res.json();
       if (!r.ok) { if (r.batas) { terpakai = r.terpakai; maks = r.maks || maks; perSub = !!r.perSub; tampilKode(); } prog.textContent = r.pesan || "Pembahasan tidak bisa dibuka."; return false; }
       r.soal.forEach(isi); terpakai = r.terpakai || terpakai; tampilKode();

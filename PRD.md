@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD) — Website AHmathZ
 
-> **Status Dokumen:** Baseline / Diperbarui 1 Desember 2026 (penambahan kebutuhan Dashboard Pengajar Tryout)  
+> **Status Dokumen:** Baseline / Diperbarui 1 Desember 2026 (penambahan kebutuhan Dashboard Pengajar Tryout & pemisahan soal beranak independen)  
 > **URL Produksi:** `https://ahmathz.github.io`  
 > **Repositori:** `d:\ahmathz` (Static site di GitHub Pages)
 
@@ -92,6 +92,8 @@
   - **Publik:** Soal, gambar SVG (`pembahasan/g/*.svg`), dan tombol **Petunjuk** dapat dibuka siapa saja.
   - **Terkunci Kode Akses:** Langkah pembahasan lengkap diambil dari backend Apps Script menggunakan kode akses murid (kode `DEMO` tidak dapat membuka pembahasan web).
 - **UX Pendukung:** Navigasi nomor soal sticky dengan highlight otomatis via `IntersectionObserver` (`ds-nav.js`), rendering rumus dengan MathJax 3 (`tex-svg-full.min.js`) beserta makro kustom (`\penting`, `\nol`, `\hasil`, `\at`, `\R`).
+- *Pemisahan Soal Beranak Independen (diimplementasikan di `tex2web.py`, `templat.html`, `Code.gs` — menunggu konversi ulang & re-deploy):*
+  - **Pemisahan Soal Beranak Independen (`a, b, c, ...`):** Pada soal bernomor tunggal yang memiliki sub-butir `(a), (b), (c), ...` di bawah satu kalimat perintah umum (mis. *"Hitunglah:"*), apabila persamaan/isi masing-masing sub-butir berdiri sendiri dan tidak saling berkaitan satu sama lain, setiap sub-butir dipisah menjadi kartu soal tersendiri (mis. `1a`, `1b`, `1c` lengkap dengan kalimat perintahnya, petunjuk, dan langkah pembahasannya masing-masing). Sebaliknya, jika sub-butir masih merujuk pada satu fungsi/kasus/gambar yang sama secara berurutan, tetap digabung dalam satu kartu soal. (Mendukung penanda manual `%%PISAH` / `%%GABUNG` di `.tex` bila perlu override).
 
 ### 4.5 Grafik Interaktif 5.4 (`grafik-5-4.html`, `js/grafik54.js`)
 - Menyediakan plot interaktif HTML5 Canvas untuk seluruh soal sketsa Latihan 5.4.
@@ -206,6 +208,8 @@ Berikut beberapa ketidaksinkronan dan peluang pengembangan yang ditemukan dari k
    - Halaman `pembahasan/*.html`, `latihan.html`, `murid.html`, dan `tryout/index.html` sama-sama mengandalkan kode akses murid dari `TRYOUT_API`; perlu dokumentasi/alur UX yang jelas bagi murid mengenai di mana mereka bisa mengakses seluruh fitur dengan satu kode tersebut.
 7. **Peningkatan Operasional Dashboard Pengajar (`tryout/pengajar-zcvn8qzgt5.html` & `Code.gs`) — Selesai (menunggu re-deploy Apps Script):**
    - Filter/pencarian paket, hapus paket (`g_hapusPaket`), unggah banyak file JSON sekaligus, pemberian akses multi-paket, dan preview paket (`g_previewPaket`) sudah diimplementasikan di frontend dan `Code.gs`. Perlu re-deploy web app di Google Apps Script agar aktif di produksi.
+8. **Pemisahan Soal Beranak Independen pada Pembahasan Web (`tex2web.py`, `templat.html`, `Code.gs`) — Selesai (menunggu konversi ulang & re-deploy):**
+   - Logika pemisahan otomatis soal beranak independen (`1a`, `1b`, `1c`) serta dukungan nomor alfanumerik di `templat.html` dan `Code.gs` sudah diimplementasikan. Perlu menjalankan ulang **Konversi & unggah** di dashboard pengajar dan re-deploy `Code.gs` (serta commit/push ke GitHub Pages).
 
 ---
 
@@ -220,6 +224,7 @@ Berikut beberapa ketidaksinkronan dan peluang pengembangan yang ditemukan dari k
 ### Murid Terdaftar
 - Sebagai **murid les**, saya ingin masuk ke halaman murid hanya dengan kode akses tanpa membuat akun, supaya saya bisa langsung melihat jadwal berikutnya, mengunduh PDF materi, dan menonton ulang rekaman pertemuan.
 - Sebagai **murid**, saya ingin berlatih soal per subbab dan level tanpa pengulangan soal, lalu melihat kunci dan langkah pembahasannya secara bertahap, supaya pemahaman saya teruji sebelum melihat jawaban.
+- Sebagai **murid yang membuka pembahasan web**, saya ingin soal beranak `(a), (b), (c)` yang persamaannya berbeda-beda dan berdiri sendiri tampil sebagai butir soal terpisah (bukan satu kartu panjang), supaya lebih fokus mengerjakan dan membuka pembahasannya satu per satu.
 - Sebagai **peserta tryout**, saya ingin mengerjakan soal berbatas waktu dan mengunggah foto lembar jawaban kertas secara bertahap (dengan status terkirim/gagal yang jelas), supaya jawaban saya aman tersimpan dan pembahasannya bisa langsung dibuka setelah dikumpulkan.
 
 ### Pengajar / Admin AHmathZ
@@ -237,6 +242,7 @@ Berikut beberapa ketidaksinkronan dan peluang pengembangan yang ditemukan dari k
 - Mengaktifkan endpoint `JADWAL_API` ke Google Apps Script/Sheets agar jadwal kosong tampil real-time.
 - Menambahkan opsi paket **Latihan Soal Mandiri** ke UI langkah 03 kalkulator harga (logika tarif dan aturan JS sudah tersedia).
 - ~~Meningkatkan **Dashboard Pengajar Tryout** (`pengajar-zcvn8qzgt5.html` & `Code.gs`): filter/cari paket, hapus paket (`g_hapusPaket`), unggah banyak paket JSON sekaligus, beri akses multi-paket ke multi-kelas/murid, serta preview paket (soal & pembahasan) untuk pengajar.~~ *(Sudah diimplementasikan; tinggal re-deploy `Code.gs` ke Apps Script).*
+- ~~**Pemisahan Soal Beranak Independen (`tex2web.py`):** Memisahkan soal beranak `(a), (b), (c), ...` yang persamaan/isinya independen menjadi kartu soal terpisah (mis. `1a`, `1b`, `1c`), sambil tetap menggabungkan soal beranak yang masih merujuk pada satu kasus/persamaan yang sama.~~ *(Sudah diimplementasikan; tinggal konversi ulang berkas & re-deploy `Code.gs`).*
 
 ### Fase 2 — Pengalaman Murid Satu Pintu (Jangka Menengah)
 - Menjadikan `murid.html` sebagai *hub* terpadu: dengan 1 kali input kode akses, murid bisa langsung mengakses jadwal, rekaman, materi PDF, latihan soal (`latihan.html`), portal tryout (`tryout/`), dan pembahasan (`pembahasan/`).

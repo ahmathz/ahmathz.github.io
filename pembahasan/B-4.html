@@ -123,7 +123,7 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2a">2a</a><a href="#no-2b">2b</a><a href="#no-2c">2c</a><a href="#no-2d">2d</a><a href="#no-3a">3a</a><a href="#no-3b">3b</a><a href="#no-3c">3c</a><a href="#no-3d">3d</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a></nav>
   <div class="intro"><p><i>Pada OBE, penukaran dua baris mengubah tanda determinan, perkalian satu baris dengan \(k\neq0\) mengalikan determinan dengan \(k\), dan penambahan kelipatan satu baris ke baris lain tidak mengubah determinan; hal yang sama berlaku untuk kolom. Untuk matriks \(n\times n\) berlaku \(\det(kA)=k^n\det(A)\) dan \(\det(A^{-1})=\frac{1}{\det(A)}\), serta \(A\) mempunyai invers jika dan hanya jika \(\det(A)\neq0\). Determinan bernilai \(0\) jika ada baris atau kolom nol, atau dua baris atau kolom yang sebanding. Ekspansi kofaktor sepanjang baris ke-\(i\) adalah \(\det(A)=a_{i1}C_{i1}+a_{i2}C_{i2}+\cdots+a_{in}C_{in}\) dengan \(C_{ij}=(-1)^{i+j}M_{ij}\). Matriks \(\Adj(A)\) adalah transpos matriks kofaktor, dan \(A^{-1}=\frac{1}{\det(A)}\Adj(A)\). Pada aturan Cramer, jika \(\det(A)\neq0\) maka solusi \(A\mathbf{x}=\mathbf{b}\) adalah \(x_i=\frac{\det(A_i)}{\det(A)}\), dengan \(A_i\) adalah \(A\) yang kolom ke-\(i\)-nya diganti \(\mathbf{b}\).</i></p></div>
 
   <article class="soal" id="no-1">
@@ -135,20 +135,66 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-2">
-    <div class="soal-head"><h2>No. 2</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Dengan menggunakan OBE pada Teorema B.4.1, hitunglah determinan dari matriks berikut:
-<ol type="a"><li><p>\(\begin{pmatrix} 1 &amp; 3 &amp; 5 \\ 2 &amp; 7 &amp; 8 \\ 2 &amp; 9 &amp; 6 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 2 &amp; 4 &amp; 6 \\ 3 &amp; 5 &amp; 6 \\ 3 &amp; 9 &amp; 6 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 2 &amp; 2 &amp; 4 \\ 2 &amp; 5 &amp; 9 &amp; 8 \\ 2 &amp; 4 &amp; 5 &amp; 7 \\ 3 &amp; 5 &amp; 4 &amp; 3 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 4 &amp; 3 &amp; 1 \\ 1 &amp; 5 &amp; 6 &amp; 3 \\ 2 &amp; 4 &amp; 8 &amp; 8 \\ 1 &amp; 4 &amp; 6 &amp; 2 \end{pmatrix}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Gunakan OBE untuk mengubah matriks menjadi bentuk segitiga atas dengan mencatat pengaruh tiap OBE pada determinan (penukaran baris mengubah tanda, perkalian baris dengan \(k\) mengalikan determinan dengan \(k\), penambahan kelipatan baris tidak mengubah determinan), lalu kalikan entri diagonalnya.</div>
+  <article class="soal" id="no-2a">
+    <div class="soal-head"><h2>No. 2a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Dengan menggunakan OBE pada Teorema B.4.1, hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 3 &amp; 5 \\ 2 &amp; 7 &amp; 8 \\ 2 &amp; 9 &amp; 6 \end{pmatrix}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-3">
-    <div class="soal-head"><h2>No. 3</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Periksa apakah matriks berikut mempunyai invers. Jika mempunyai invers, hitung determinan dari matriks invers tersebut.
-<ol type="a"><li><p>\(\begin{pmatrix} 1 &amp; 0 &amp; -1 \\ 9 &amp; -1 &amp; 4 \\ 8 &amp; 9 &amp; -1 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 4 &amp; 2 &amp; 8 \\ -2 &amp; 1 &amp; -4 \\ 3 &amp; 1 &amp; 6 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 3 &amp; 7 &amp; 0 \\ 5 &amp; 9 &amp; 0 \\ 3 &amp; 4 &amp; 0 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 4 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{pmatrix}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Matriks persegi mempunyai invers jika dan hanya jika determinannya tidak nol; jika ada, determinan inversnya adalah kebalikan dari determinan matriksnya.</div>
+  <article class="soal" id="no-2b">
+    <div class="soal-head"><h2>No. 2b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Dengan menggunakan OBE pada Teorema B.4.1, hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 2 &amp; 4 &amp; 6 \\ 3 &amp; 5 &amp; 6 \\ 3 &amp; 9 &amp; 6 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-2c">
+    <div class="soal-head"><h2>No. 2c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Dengan menggunakan OBE pada Teorema B.4.1, hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 2 &amp; 2 &amp; 4 \\ 2 &amp; 5 &amp; 9 &amp; 8 \\ 2 &amp; 4 &amp; 5 &amp; 7 \\ 3 &amp; 5 &amp; 4 &amp; 3 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-2d">
+    <div class="soal-head"><h2>No. 2d</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Dengan menggunakan OBE pada Teorema B.4.1, hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 4 &amp; 3 &amp; 1 \\ 1 &amp; 5 &amp; 6 &amp; 3 \\ 2 &amp; 4 &amp; 8 &amp; 8 \\ 1 &amp; 4 &amp; 6 &amp; 2 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-3a">
+    <div class="soal-head"><h2>No. 3a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Periksa apakah matriks berikut mempunyai invers. Jika mempunyai invers, hitung determinan dari matriks invers tersebut.</p>
+<p>\(\begin{pmatrix} 1 &amp; 0 &amp; -1 \\ 9 &amp; -1 &amp; 4 \\ 8 &amp; 9 &amp; -1 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-3b">
+    <div class="soal-head"><h2>No. 3b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Periksa apakah matriks berikut mempunyai invers. Jika mempunyai invers, hitung determinan dari matriks invers tersebut.</p>
+<p>\(\begin{pmatrix} 4 &amp; 2 &amp; 8 \\ -2 &amp; 1 &amp; -4 \\ 3 &amp; 1 &amp; 6 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-3c">
+    <div class="soal-head"><h2>No. 3c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Periksa apakah matriks berikut mempunyai invers. Jika mempunyai invers, hitung determinan dari matriks invers tersebut.</p>
+<p>\(\begin{pmatrix} 3 &amp; 7 &amp; 0 \\ 5 &amp; 9 &amp; 0 \\ 3 &amp; 4 &amp; 0 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-3d">
+    <div class="soal-head"><h2>No. 3d</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Periksa apakah matriks berikut mempunyai invers. Jika mempunyai invers, hitung determinan dari matriks invers tersebut.</p>
+<p>\(\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 4 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{pmatrix}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
@@ -316,7 +362,7 @@ pagebreak</p></div>
     if (!umum || soal.querySelector(".langkah")) return true;
     const prog = soal.querySelector(".progres");
     try {
-      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "bahas", kode: kodeAktif, subbab: SUB, dev: devId(), no: Number(soal.id.replace("no-", "")) }) });
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "bahas", kode: kodeAktif, subbab: SUB, dev: devId(), no: soal.id.replace("no-", "") }) });
       const r = await res.json();
       if (!r.ok) { if (r.batas) { terpakai = r.terpakai; maks = r.maks || maks; perSub = !!r.perSub; tampilKode(); } prog.textContent = r.pesan || "Pembahasan tidak bisa dibuka."; return false; }
       r.soal.forEach(isi); terpakai = r.terpakai || terpakai; tampilKode();

@@ -298,7 +298,7 @@ footer { font-size: 13px; color: var(--muted); }
     if (!umum || soal.querySelector(".langkah")) return true;
     const prog = soal.querySelector(".progres");
     try {
-      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "bahas", kode: kodeAktif, subbab: SUB, dev: devId(), no: Number(soal.id.replace("no-", "")) }) });
+      const res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "bahas", kode: kodeAktif, subbab: SUB, dev: devId(), no: soal.id.replace("no-", "") }) });
       const r = await res.json();
       if (!r.ok) { if (r.batas) { terpakai = r.terpakai; maks = r.maks || maks; perSub = !!r.perSub; tampilKode(); } prog.textContent = r.pesan || "Pembahasan tidak bisa dibuka."; return false; }
       r.soal.forEach(isi); terpakai = r.terpakai || terpakai; tampilKode();
