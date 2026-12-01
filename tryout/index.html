@@ -4,12 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Portal tryout Kalkulus AHmathZ: kerjakan soal, kumpulkan jawaban, lalu lihat nilai dan pembahasannya.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AHmathZ">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Portal Tryout Kalkulus | AHmathZ">
+<meta property="og:description" content="Portal tryout Kalkulus AHmathZ: kerjakan soal, kumpulkan jawaban, lalu lihat nilai dan pembahasannya.">
+<meta property="og:image" content="https://ahmathz.github.io/img/og/tryout.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AHmathZ: Tryout Kalkulus">
+<meta name="twitter:card" content="summary_large_image">
 <title>Portal Tryout Kalkulus</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 
 <script src="config.js"></script>
 <script>
-window.MathJax = { tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }, svg: { fontCache: "global" }, startup: { typeset: false } };
+window.MathJax = {
+  tex: {
+    inlineMath: [["\\(", "\\)"]],
+    displayMath: [["\\[", "\\]"]],
+    macros: {
+      penting: ["\\bbox[2px,border:1.5px solid royalblue]{#1}", 1],
+      nol: ["\\bbox[2px,border:1.5px solid royalblue]{#1}", 1],
+      hasil: ["\\bbox[2px,border:1.5px solid crimson]{#1}", 1],
+      at: ["\\left.#1\\right|_{#2}", 2],
+      R: "\\mathbb{R}",
+      N: "\\mathbb{N}",
+      Z: "\\mathbb{Z}",
+      cis: "\\operatorname{cis}"
+    }
+  },
+  svg: { fontCache: "global" },
+  startup: { typeset: false }
+};
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.min.js"></script>
 <style>
@@ -78,6 +107,20 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .merah { border-color: var(--merah); background: var(--merah-bg); }
 .gambar { background: #fff; border-radius: 8px; padding: 10px; text-align: center; overflow-x: auto; }
 .gambar img { max-width: min(100%, 520px); height: auto; }
+.teks > * + *, .isi > * + * { margin-top: 8px; }
+.teks ul, .isi ol, .isi ul { margin: 0; padding-left: 24px; display: grid; gap: 4px; }
+li.custom { list-style: none; margin-left: -20px; }
+.lbl { font-weight: 600; }
+.tengah { display: grid; justify-items: center; gap: 8px; text-align: center; min-width: 0; }
+.tengah > * { max-width: 100%; min-width: 0; }
+.tabel { overflow-x: auto; }
+.tabel table, .misal table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin: 4px auto; }
+.tabel td { border-bottom: 1px solid var(--rule); padding: 4px 14px; text-align: center; }
+.tabel tr:first-child td { border-top: 1.5px solid var(--ink); }
+.tabel tr:last-child td { border-bottom: 1.5px solid var(--ink); }
+.misal { display: grid; gap: 4px; }
+.misal td { padding: 1px 8px; vertical-align: top; }
+.misal td:first-child { text-align: right; }
 .unggah { border: 1.5px dashed var(--rule); border-radius: 8px; padding: 12px; display: grid; gap: 10px; }
 .unggah .baris span { font-size: 13px; color: var(--muted); }
 .foto-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
@@ -375,10 +418,22 @@ footer { font-size: 13px; color: var(--muted); }
   $("btnKumpul").onclick = () => {
     const ok = foto.filter(f => f.status === "ok").length, lain = foto.length - ok;
     $("ringkas").innerHTML = `<tr><td>Foto jawaban</td><td class="${ok ? "" : "kosong"}">${ok ? ok + " foto terkirim" : "belum ada foto"}${lain ? ` · ${lain} belum terkirim` : ""}</td></tr>`;
+    $("btnYaKumpul").dataset.yakin = "";
+    $("btnYaKumpul").textContent = "Ya, kumpulkan";
+    galat("galatKumpul", "");
     $("panelKumpul").hidden = false; $("panelKumpul").scrollIntoView({ block: "center" });
   };
-  $("btnBatalKumpul").onclick = () => { $("panelKumpul").hidden = true; };
-  $("btnYaKumpul").onclick = () => kumpulkan(false);
+  $("btnBatalKumpul").onclick = () => { $("panelKumpul").hidden = true; $("btnYaKumpul").dataset.yakin = ""; $("btnYaKumpul").textContent = "Ya, kumpulkan"; galat("galatKumpul", ""); };
+  $("btnYaKumpul").onclick = () => {
+    const ok = foto.filter(f => f.status === "ok").length, lain = foto.length - ok;
+    if ((ok === 0 || lain > 0) && $("btnYaKumpul").dataset.yakin !== "1") {
+      $("btnYaKumpul").dataset.yakin = "1";
+      $("btnYaKumpul").textContent = ok === 0 ? "Belum ada foto! Klik lagi jika yakin" : "Ada foto belum terkirim! Klik lagi jika yakin";
+      galat("galatKumpul", ok === 0 ? "Belum ada foto jawaban yang terkirim." : `${lain} foto belum terkirim. Tunggu atau ulangi dulu, atau klik lagi jika tetap ingin mengumpulkan.`);
+      return;
+    }
+    kumpulkan(false);
+  };
   async function kumpulkan(otomatis) {
     if (sedangKirim) return; sedangKirim = true;
     $("btnYaKumpul").disabled = true; $("btnKumpul").disabled = true; galat("galatKumpul", "");

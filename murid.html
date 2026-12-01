@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Jadwal les, materi, dan rekaman belajarmu di AHmathZ.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AHmathZ">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Halaman Murid | AHmathZ">
+<meta property="og:description" content="Jadwal les, materi, dan rekaman belajarmu di AHmathZ.">
+<meta property="og:image" content="https://ahmathz.github.io/img/og/beranda.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Halaman Murid | AHmathZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
+<script src="tryout/config.js"></script>
+<style>
+.sec-h{display:flex;align-items:center;gap:12px;margin:28px 0 14px}
+.sec-h h2{font-size:20px;margin:0}
+.kotak{background:var(--paper);border:var(--border-thick);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:20px;max-width:520px}
+.kotak label{display:block;font-weight:700;margin-bottom:8px}
+.baris{display:flex;gap:10px;flex-wrap:wrap}
+.baris input{flex:1 1 180px;min-width:0;font:inherit;font-family:var(--font-mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase;padding:11px 14px;border:var(--border-thin);border-radius:var(--radius-sm);background:var(--white);color:var(--ink)}
+.mb{font:inherit;font-weight:800;padding:10px 18px;border:var(--border-thin);border-radius:var(--radius-sm);background:var(--orange);color:var(--ink);box-shadow:var(--shadow-chip);cursor:pointer;text-decoration:none;display:inline-block}
+.mb:hover{transform:translate(-1px,-1px)}
+.mb:focus-visible,.baris input:focus-visible{outline:3px solid var(--blue-600);outline-offset:2px}
+.mb.l{background:var(--white);padding:7px 12px;font-size:14px}
+.mb[disabled]{opacity:.6;cursor:wait}
+.salah{color:var(--merah);font-weight:700;margin:10px 0 0;min-height:1.2em}
+.top-murid{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.top-murid h1{margin:0}
+.prog{margin:18px 0 0;max-width:520px}
+.bar{height:16px;border:var(--border-thin);border-radius:99px;background:var(--white);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--orange);border-right:var(--border-thin)}
+.prog p{margin:8px 0 0;font-weight:700}
+.sesi{display:grid;gap:12px;padding:0;margin:0;list-style:none}
+.sesi li{background:var(--paper);border:var(--border-thin);border-radius:var(--radius-md);padding:14px 16px}
+.sesi .tgl{font-weight:800}
+.sesi .meta{color:var(--muted);font-size:14.5px;margin:2px 0 0}
+.sesi .mat{margin:6px 0 0;font-weight:600}
+.sesi .aksi{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lencana{display:inline-block;font-size:12.5px;font-weight:800;border:var(--border-thin);border-radius:99px;padding:1px 10px;margin-left:8px;vertical-align:middle}
+.lencana.sebagian{background:var(--kuning-bg)}
+.lencana.belum{background:var(--biru-bg)}
+.kosong{color:var(--muted);font-weight:600}
+.pdf-x{color:var(--muted);font-size:14px;font-weight:600}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="ds-top"><a class="ds-logo" href="index.html" aria-label="AHmathZ, ke beranda"><span>AH</span>math<span>Z</span></a><nav class="ds-nav" aria-label="Menu utama"><a href="index.html">Beranda</a><a href="pembahasan.html">Pembahasan</a><a href="murid.html" aria-current="page">Murid</a></nav></header>
+<main class="ds-shell">
+
+<section id="masuk">
+  <div class="ds-hero"><div>
+    <h1>Halaman murid</h1>
+    <p>Lihat jadwal les, materi PDF, dan rekaman pertemuanmu. Masukkan kode akses dari pengajar. Tidak perlu akun.</p>
+  </div></div>
+  <form class="kotak" id="form" autocomplete="off">
+    <label for="kode">Kode akses</label>
+    <div class="baris"><input id="kode" name="kode" inputmode="text" autocapitalize="characters" spellcheck="false" required><button class="mb" id="kirim" type="submit">Buka</button></div>
+    <p class="salah" id="salah" role="alert"></p>
+  </form>
+</section>
+
+<section id="isi" hidden>
+  <div class="top-murid">
+    <h1 id="halo"></h1>
+    <button class="mb l" id="keluar" type="button">Keluar</button>
+  </div>
+  <div class="prog" id="prog"></div>
+  <div class="sec-h"><h2>Jadwal berikutnya</h2></div>
+  <ul class="sesi" id="mendatang"></ul>
+  <div class="sec-h"><h2>Riwayat pertemuan</h2></div>
+  <ul class="sesi" id="riwayat"></ul>
+</section>
+
+</main>
+<script>
+(function(){
+  var API = window.TRYOUT_API || "", KUNCI = "portal-tryout-kode";
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, cls, teks){ var e = document.createElement(tag); if(cls) e.className = cls; if(teks != null) e.textContent = teks; return e; }
+  function simpan(k){ try { localStorage.setItem(KUNCI, k); } catch(e){} }
+  function lupa(){ try { localStorage.removeItem(KUNCI); } catch(e){} }
+  function ambil(){ try { return localStorage.getItem(KUNCI) || ""; } catch(e){ return ""; } }
+  function tampilTanggal(s){
+    if(!s.tanggal) return "Tanggal belum ditentukan";
+    var d = s.tanggal.split("-");
+    var bln = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"][Number(d[1]) - 1];
+    return (s.hari ? s.hari + ", " : "") + Number(d[2]) + " " + bln + " " + d[0];
+  }
+  function kartu(s){
+    var li = el("li");
+    var t = el("div", "tgl", tampilTanggal(s));
+    if(s.status === "sebagian") t.appendChild(el("span", "lencana sebagian", "Sebagian"));
+    if(s.status === "belum" && s.tanggal) t.appendChild(el("span", "lencana belum", "Terjadwal"));
+    li.appendChild(t);
+    var meta = [s.jam, s.durasi, s.tempat].filter(Boolean).join(" · ");
+    if(meta) li.appendChild(el("p", "meta", meta));
+    if(s.materi) li.appendChild(el("p", "mat", s.materi));
+    var aksi = el("div", "aksi");
+    if(s.pdf){
+      if(s.pdf.url){ var a = el("a", "mb l", "Materi PDF"); a.href = s.pdf.url; a.target = "_blank"; a.rel = "noopener"; aksi.appendChild(a); }
+      else aksi.appendChild(el("span", "pdf-x", "Materi: " + s.pdf.nama + " (belum bisa dibuka)"));
+    }
+    if(s.rekaman){ var b = el("a", "mb l", "Tonton rekaman"); b.href = s.rekaman; b.target = "_blank"; b.rel = "noopener"; aksi.appendChild(b); }
+    if(aksi.childNodes.length) li.appendChild(aksi);
+    return li;
+  }
+  function isi(d){
+    $("halo").textContent = "Halo, " + d.nama;
+    var r = d.ringkas, selesai = r.selesai + r.sebagian, pct = r.total ? Math.round(selesai * 100 / r.total) : 0;
+    var p = $("prog"); p.textContent = "";
+    var bar = el("div", "bar"); bar.setAttribute("role", "img"); bar.setAttribute("aria-label", selesai + " dari " + r.total + " pertemuan sudah dilaksanakan");
+    var i = el("i"); i.style.width = pct + "%"; bar.appendChild(i); p.appendChild(bar);
+    p.appendChild(el("p", null, selesai + " dari " + r.total + " pertemuan sudah dilaksanakan" + (r.belum ? ", " + r.belum + " belum" : "")));
+    var depan = d.sesi.filter(function(s){ return s.status === "belum"; });
+    var lalu = d.sesi.filter(function(s){ return s.status !== "belum"; }).reverse();
+    var m = $("mendatang"); m.textContent = "";
+    depan.forEach(function(s){ m.appendChild(kartu(s)); });
+    if(!depan.length) m.appendChild(el("li", "kosong", "Belum ada jadwal berikutnya. Hubungi pengajar untuk menjadwalkan."));
+    var h = $("riwayat"); h.textContent = "";
+    lalu.forEach(function(s){ h.appendChild(kartu(s)); });
+    if(!lalu.length) h.appendChild(el("li", "kosong", "Belum ada pertemuan yang tercatat."));
+    $("masuk").hidden = true; $("isi").hidden = false;
+  }
+  async function buka(kode, otomatis){
+    var tombol = $("kirim"), salah = $("salah"); salah.textContent = ""; tombol.disabled = true;
+    try {
+      var res = await fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ aksi: "murid", kode: kode }) });
+      var d = await res.json();
+      if(!d.ok){ if(!otomatis) salah.textContent = d.pesan || "Gagal membuka."; else lupa(); return; }
+      simpan(kode); isi(d);
+    } catch(e){
+      // gangguan jaringan: kode tersimpan tetap dipakai untuk percobaan berikutnya
+      salah.textContent = "Tidak bisa terhubung. Periksa koneksi lalu coba lagi.";
+    } finally { tombol.disabled = false; }
+  }
+  $("form").addEventListener("submit", function(e){ e.preventDefault(); var k = $("kode").value.trim().toUpperCase(); if(k) buka(k, false); });
+  $("keluar").addEventListener("click", function(){ lupa(); $("isi").hidden = true; $("masuk").hidden = false; $("kode").value = ""; $("kode").focus(); });
+  var awal = ambil(); if(awal){ $("kode").value = awal; buka(awal, true); }
+})();
+</script>
+</body>
+</html>
