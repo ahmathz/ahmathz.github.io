@@ -69,3 +69,8 @@ body .soal, body section.soal { scroll-margin-top: 76px; }
 /* Rumus inline panjang di bagian pembuka, instruksi, dan soal tidak boleh melebarkan halaman: gulir di tempat. */
 body .wrap > * { min-width: 0; }
 body .intro, body .instruksi, body .teks { overflow-x: auto; overflow-y: hidden; }
+body .intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+body .intro:not(:empty) { background: var(--paper); border: var(--border-thin); border-left: 5px solid var(--biru); border-radius: var(--radius-md); padding: 16px 18px; }
+body .intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+body .intro i, body .intro em { font-style: normal; }
+body .intro mjx-container { margin: 0 0.16em; }

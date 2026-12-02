@@ -43,7 +43,11 @@ h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-h
 h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
 h3 { font-size: 15px; margin: 2px 0 0; }
 p { margin: 0; }
-.intro { color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+.intro:not(:empty) { background: var(--paper); border: var(--border-thin, 1px solid var(--rule)); border-left: 5px solid var(--biru); border-radius: var(--radius-md, 10px); padding: 16px 18px; }
+.intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head, var(--font-display)); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+.intro i, .intro em { font-style: normal; }
+.intro mjx-container { margin: 0 0.16em; }
 nav.nomor { display: flex; flex-wrap: wrap; gap: 6px; }
 nav.nomor a { font: 500 14px var(--font-mono); color: var(--biru); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; min-width: 40px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; }
 nav.nomor a:hover, nav.nomor a:focus-visible { border-color: var(--biru); }
@@ -123,7 +127,7 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2">2</a><a href="#no-3a">3a</a><a href="#no-3b">3b</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a><a href="#no-15">15</a><a href="#no-16">16</a><a href="#no-17">17</a><a href="#no-18">18</a><a href="#no-19">19</a><a href="#no-20">20</a><a href="#no-21">21</a><a href="#no-22">22</a><a href="#no-23">23</a><a href="#no-24">24</a><a href="#no-25">25</a><a href="#no-26">26</a><a href="#no-27">27</a><a href="#no-28">28</a><a href="#no-29">29</a><a href="#no-30">30</a><a href="#no-31">31</a><a href="#no-32">32</a><a href="#no-33">33</a><a href="#no-34">34</a><a href="#no-35">35</a><a href="#no-36">36</a><a href="#no-37">37</a><a href="#no-38">38</a><a href="#no-39">39</a><a href="#no-40">40</a><a href="#no-41">41</a><a href="#no-42">42</a><a href="#no-43">43</a><a href="#no-44">44</a><a href="#no-45">45</a><a href="#no-46">46</a><a href="#no-47">47</a><a href="#no-48">48</a><a href="#no-49">49</a><a href="#no-50">50</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a><a href="#no-15">15</a><a href="#no-16">16</a><a href="#no-17">17</a><a href="#no-18">18</a><a href="#no-19">19</a><a href="#no-20">20</a><a href="#no-21">21</a><a href="#no-22">22</a><a href="#no-23">23</a><a href="#no-24">24</a><a href="#no-25">25</a><a href="#no-26">26</a><a href="#no-27">27</a><a href="#no-28">28</a><a href="#no-29">29</a><a href="#no-30">30</a><a href="#no-31">31</a><a href="#no-32">32</a><a href="#no-33">33</a><a href="#no-34">34</a><a href="#no-35">35</a><a href="#no-36">36</a><a href="#no-37">37</a><a href="#no-38">38</a><a href="#no-39">39</a><a href="#no-40">40</a><a href="#no-41">41</a><a href="#no-42">42</a><a href="#no-43">43</a><a href="#no-44">44</a><a href="#no-45">45</a><a href="#no-46">46</a><a href="#no-47">47</a><a href="#no-48">48</a><a href="#no-49">49</a><a href="#no-50">50</a></nav>
   <div class="intro"><p><i>Langkah umum menyelesaikan masalah optimasi: (1) misalkan semua besaran yang terlibat beserta satuannya dan buat gambar berlabel bila ada bentuk geometri, (2) tulis besaran yang akan dimaksimumkan/diminimumkan (fungsi tujuan), (3) gunakan hubungan antarbesaran (kendala) untuk menyatakan fungsi tujuan dalam satu variabel, (4) tentukan domain variabel tersebut dari makna soalnya, (5) cari titik kritis, lalu tentukan nilai ekstrim mutlak dengan membandingkan nilai di titik kritis dan ujung interval (interval tertutup) atau dengan uji tanda turunan (interval tidak tertutup).</i></p></div>
 
   <article class="soal" id="no-1">
@@ -143,18 +147,11 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-3a">
-    <div class="soal-head"><h2>No. 3a</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan bilangan dalam interval tertutup \([\frac{1}{2},\frac{3}{2}]\) yang jumlah bilangan tersebut dan kebalikannya</p>
-<p>sebesar mungkin.</p></div>
-    <div class="langkah-list"></div>
-    <div class="kontrol"></div>
-  </article>
-
-  <article class="soal" id="no-3b">
-    <div class="soal-head"><h2>No. 3b</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan bilangan dalam interval tertutup \([\frac{1}{2},\frac{3}{2}]\) yang jumlah bilangan tersebut dan kebalikannya</p>
-<p>sekecil mungkin.</p></div>
+  <article class="soal" id="no-3">
+    <div class="soal-head"><h2>No. 3</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan bilangan dalam interval tertutup \([\frac{1}{2},\frac{3}{2}]\) yang jumlah bilangan tersebut dan kebalikannya
+    <ol type="a"><li><p>sebesar mungkin.</p></li><li><p>sekecil mungkin.</p></li></ol></p></div>
+    <div class="petunjuk" hidden><b>Petunjuk:</b> Fungsi tujuannya \(x+\frac1x\) pada interval tertutup; bandingkan nilai di titik kritis dan ujung.</div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>

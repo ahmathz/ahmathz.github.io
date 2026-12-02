@@ -43,7 +43,11 @@ h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-h
 h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
 h3 { font-size: 15px; margin: 2px 0 0; }
 p { margin: 0; }
-.intro { color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+.intro:not(:empty) { background: var(--paper); border: var(--border-thin, 1px solid var(--rule)); border-left: 5px solid var(--biru); border-radius: var(--radius-md, 10px); padding: 16px 18px; }
+.intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head, var(--font-display)); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+.intro i, .intro em { font-style: normal; }
+.intro mjx-container { margin: 0 0.16em; }
 nav.nomor { display: flex; flex-wrap: wrap; gap: 6px; }
 nav.nomor a { font: 500 14px var(--font-mono); color: var(--biru); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; min-width: 40px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; }
 nav.nomor a:hover, nav.nomor a:focus-visible { border-color: var(--biru); }
@@ -123,14 +127,61 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2a">2a</a><a href="#no-2b">2b</a><a href="#no-2c">2c</a><a href="#no-2d">2d</a><a href="#no-3a">3a</a><a href="#no-3b">3b</a><a href="#no-3c">3c</a><a href="#no-3d">3d</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1a">1a</a><a href="#no-1b">1b</a><a href="#no-1c">1c</a><a href="#no-1d">1d</a><a href="#no-1e">1e</a><a href="#no-1f">1f</a><a href="#no-1g">1g</a><a href="#no-2a">2a</a><a href="#no-2b">2b</a><a href="#no-2c">2c</a><a href="#no-2d">2d</a><a href="#no-3a">3a</a><a href="#no-3b">3b</a><a href="#no-3c">3c</a><a href="#no-3d">3d</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11a">11a</a><a href="#no-11b">11b</a><a href="#no-11c">11c</a><a href="#no-11d">11d</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a></nav>
   <div class="intro"><p><i>Pada OBE, penukaran dua baris mengubah tanda determinan, perkalian satu baris dengan \(k\neq0\) mengalikan determinan dengan \(k\), dan penambahan kelipatan satu baris ke baris lain tidak mengubah determinan; hal yang sama berlaku untuk kolom. Untuk matriks \(n\times n\) berlaku \(\det(kA)=k^n\det(A)\) dan \(\det(A^{-1})=\frac{1}{\det(A)}\), serta \(A\) mempunyai invers jika dan hanya jika \(\det(A)\neq0\). Determinan bernilai \(0\) jika ada baris atau kolom nol, atau dua baris atau kolom yang sebanding. Ekspansi kofaktor sepanjang baris ke-\(i\) adalah \(\det(A)=a_{i1}C_{i1}+a_{i2}C_{i2}+\cdots+a_{in}C_{in}\) dengan \(C_{ij}=(-1)^{i+j}M_{ij}\). Matriks \(\Adj(A)\) adalah transpos matriks kofaktor, dan \(A^{-1}=\frac{1}{\det(A)}\Adj(A)\). Pada aturan Cramer, jika \(\det(A)\neq0\) maka solusi \(A\mathbf{x}=\mathbf{b}\) adalah \(x_i=\frac{\det(A_i)}{\det(A)}\), dengan \(A_i\) adalah \(A\) yang kolom ke-\(i\)-nya diganti \(\mathbf{b}\).</i></p></div>
 
-  <article class="soal" id="no-1">
-    <div class="soal-head"><h2>No. 1</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Hitunglah determinan dari matriks berikut:
-<ol type="a"><li><p>\(\begin{pmatrix} 3 &amp; 7 &amp; 5 \\ 0 &amp; 0 &amp; 0 \\ 9 &amp; 3 &amp; 8 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 3 &amp; 8 &amp; 0 \\ 9 &amp; 0 &amp; 0 \\ 9 &amp; 3 &amp; 0 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 7 &amp; 0 &amp; 9 \\ 3 &amp; 6 &amp; 9 &amp; 12 \\ 2 &amp; 4 &amp; 7 &amp; 9 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 3 &amp; 2 \\ 1 &amp; 2 &amp; 2 \\ 2 &amp; 6 &amp; 4 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 4 &amp; 0 &amp; 0 \\ 1 &amp; 5 &amp; 0 \\ 7 &amp; 6 &amp; 3 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 2 &amp; 3 &amp; 8 &amp; 0 \\ 0 &amp; 3 &amp; 0 &amp; 9 \\ 0 &amp; 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 9 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 5 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 5 \end{pmatrix}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Periksa dahulu bentuk tiap matriks: adakah baris atau kolom nol, dua baris yang sebanding, atau bentuk segitiga atau diagonal; lalu gunakan sifat determinan yang sesuai.</div>
+  <article class="soal" id="no-1a">
+    <div class="soal-head"><h2>No. 1a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 3 &amp; 7 &amp; 5 \\ 0 &amp; 0 &amp; 0 \\ 9 &amp; 3 &amp; 8 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1b">
+    <div class="soal-head"><h2>No. 1b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 3 &amp; 8 &amp; 0 \\ 9 &amp; 0 &amp; 0 \\ 9 &amp; 3 &amp; 0 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1c">
+    <div class="soal-head"><h2>No. 1c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 \\ 2 &amp; 7 &amp; 0 &amp; 9 \\ 3 &amp; 6 &amp; 9 &amp; 12 \\ 2 &amp; 4 &amp; 7 &amp; 9 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1d">
+    <div class="soal-head"><h2>No. 1d</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 3 &amp; 2 \\ 1 &amp; 2 &amp; 2 \\ 2 &amp; 6 &amp; 4 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1e">
+    <div class="soal-head"><h2>No. 1e</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 4 &amp; 0 &amp; 0 \\ 1 &amp; 5 &amp; 0 \\ 7 &amp; 6 &amp; 3 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1f">
+    <div class="soal-head"><h2>No. 1f</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 2 &amp; 3 &amp; 8 &amp; 0 \\ 0 &amp; 3 &amp; 0 &amp; 9 \\ 0 &amp; 0 &amp; 1 &amp; 1 \\ 0 &amp; 0 &amp; 0 &amp; 9 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1g">
+    <div class="soal-head"><h2>No. 1g</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 5 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 5 \end{pmatrix}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
@@ -271,11 +322,34 @@ pagebreak</p></div>
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-11">
-    <div class="soal-head"><h2>No. 11</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Hitunglah determinan dari matriks berikut:
-<ol type="a"><li><p>\(\begin{pmatrix} 2 &amp; 3 &amp; 1 &amp; 4 \\ 2 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 3 &amp; 1 &amp; 0 \\ 3 &amp; 1 &amp; 0 &amp; 3 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 2 &amp; 1 &amp; 3 \\ 0 &amp; 3 &amp; 1 &amp; 0 \\ 3 &amp; 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 4 &amp; 1 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 1 \\ 1 &amp; 4 &amp; 5 &amp; 4 \\ 2 &amp; 6 &amp; 5 &amp; 4 \\ 2 &amp; 8 &amp; 1 &amp; 4 \end{pmatrix}\)</p></li><li><p>\(\begin{pmatrix} 1 &amp; 2 &amp; 1 &amp; 4 \\ 2 &amp; 5 &amp; 5 &amp; 2 \\ 3 &amp; 7 &amp; 8 &amp; 1 \\ 2 &amp; 6 &amp; 1 &amp; 3 \end{pmatrix}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Kenolkan entri pada satu kolom (atau pilih baris yang sudah banyak nolnya) dengan OBE penambahan kelipatan baris, ekspansikan kofaktor sepanjang kolom atau baris itu, lalu hitung determinan \(3\times 3\) yang tersisa dengan aturan Sarrus.</div>
+  <article class="soal" id="no-11a">
+    <div class="soal-head"><h2>No. 11a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 2 &amp; 3 &amp; 1 &amp; 4 \\ 2 &amp; 0 &amp; 0 &amp; 0 \\ 1 &amp; 3 &amp; 1 &amp; 0 \\ 3 &amp; 1 &amp; 0 &amp; 3 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-11b">
+    <div class="soal-head"><h2>No. 11b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 2 &amp; 1 &amp; 3 \\ 0 &amp; 3 &amp; 1 &amp; 0 \\ 3 &amp; 0 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 4 &amp; 1 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-11c">
+    <div class="soal-head"><h2>No. 11c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 1 \\ 1 &amp; 4 &amp; 5 &amp; 4 \\ 2 &amp; 6 &amp; 5 &amp; 4 \\ 2 &amp; 8 &amp; 1 &amp; 4 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-11d">
+    <div class="soal-head"><h2>No. 11d</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah determinan dari matriks berikut:</p>
+<p>\(\begin{pmatrix} 1 &amp; 2 &amp; 1 &amp; 4 \\ 2 &amp; 5 &amp; 5 &amp; 2 \\ 3 &amp; 7 &amp; 8 &amp; 1 \\ 2 &amp; 6 &amp; 1 &amp; 3 \end{pmatrix}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>

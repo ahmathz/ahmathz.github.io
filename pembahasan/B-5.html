@@ -43,7 +43,11 @@ h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-h
 h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
 h3 { font-size: 15px; margin: 2px 0 0; }
 p { margin: 0; }
-.intro { color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+.intro:not(:empty) { background: var(--paper); border: var(--border-thin, 1px solid var(--rule)); border-left: 5px solid var(--biru); border-radius: var(--radius-md, 10px); padding: 16px 18px; }
+.intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head, var(--font-display)); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+.intro i, .intro em { font-style: normal; }
+.intro mjx-container { margin: 0 0.16em; }
 nav.nomor { display: flex; flex-wrap: wrap; gap: 6px; }
 nav.nomor a { font: 500 14px var(--font-mono); color: var(--biru); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; min-width: 40px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; }
 nav.nomor a:hover, nav.nomor a:focus-visible { border-color: var(--biru); }
@@ -123,14 +127,37 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2a">2a</a><a href="#no-2b">2b</a><a href="#no-2c">2c</a><a href="#no-2d">2d</a><a href="#no-2e">2e</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1a">1a</a><a href="#no-1b">1b</a><a href="#no-1c">1c</a><a href="#no-1d">1d</a><a href="#no-2a">2a</a><a href="#no-2b">2b</a><a href="#no-2c">2c</a><a href="#no-2d">2d</a><a href="#no-2e">2e</a><a href="#no-3a">3a</a><a href="#no-3b">3b</a><a href="#no-3c">3c</a><a href="#no-4a">4a</a><a href="#no-4b">4b</a><a href="#no-4c">4c</a><a href="#no-5">5</a></nav>
   <div class="intro"><p><i>Misalkan \(A\) matriks persegi berukuran \(n\times n\). Vektor \(x\neq 0\) disebut vektor eigen dari \(A\) jika terdapat bilangan \(\lambda\) sehingga \(Ax=\lambda x\), dan \(\lambda\) disebut nilai eigen yang bersesuaian dengan \(x\). Persamaan \(Ax=\lambda x\) setara dengan \((\lambda I-A)x=0\), yang mempunyai penyelesaian \(x\neq 0\) bila dan hanya bila \(\det(\lambda I-A)=0\) (persamaan karakteristik). Akar-akar polinomial karakteristik \(\det(\lambda I-A)\) adalah nilai eigen. Untuk tiap nilai eigen \(\lambda\), himpunan penyelesaian \((\lambda I-A)x=0\) disebut ruang eigen, dan vektor eigennya adalah semua vektor tak nol di ruang eigen tersebut. Untuk matriks \(2\times 2\), polinomial karakteristiknya adalah \(\lambda^2-(\operatorname{tr}A)\lambda+\det A\).</i></p></div>
 
-  <article class="soal" id="no-1">
-    <div class="soal-head"><h2>No. 1</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan dan jelaskan apakah matriks \(A\) dan vektor \(x\) berikut merupakan pasangan matriks dan vektor eigennya:
-    <ol type="a"><li><p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 3 \\ -3 \end{pmatrix}\)</p></li><li><p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 1 \\ 2 \end{pmatrix}\)</p></li><li><p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 3 \\ 2 \end{pmatrix}\)</p></li><li><p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 2 \\ 4 \end{pmatrix}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Hitung hasil kali \(Ax\), lalu periksa apakah hasilnya merupakan kelipatan skalar dari \(x\) (dengan \(x\neq 0\)).</div>
+  <article class="soal" id="no-1a">
+    <div class="soal-head"><h2>No. 1a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan dan jelaskan apakah matriks \(A\) dan vektor \(x\) berikut merupakan pasangan matriks dan vektor eigennya:</p>
+<p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 3 \\ -3 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1b">
+    <div class="soal-head"><h2>No. 1b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan dan jelaskan apakah matriks \(A\) dan vektor \(x\) berikut merupakan pasangan matriks dan vektor eigennya:</p>
+<p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 1 \\ 2 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1c">
+    <div class="soal-head"><h2>No. 1c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan dan jelaskan apakah matriks \(A\) dan vektor \(x\) berikut merupakan pasangan matriks dan vektor eigennya:</p>
+<p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 3 \\ 2 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1d">
+    <div class="soal-head"><h2>No. 1d</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan dan jelaskan apakah matriks \(A\) dan vektor \(x\) berikut merupakan pasangan matriks dan vektor eigennya:</p>
+<p>\(A=\begin{pmatrix} 2 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}\), \(x=\begin{pmatrix} 2 \\ 4 \end{pmatrix}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
@@ -175,20 +202,50 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-3">
-    <div class="soal-head"><h2>No. 3</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan nilai eigen berikut:
-    <ol type="a"><li><p>\(A=\begin{pmatrix} 5 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\)</p></li><li><p>\(B=\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 4 &amp; -17 &amp; 8 \end{pmatrix}\)</p></li><li><p>\(C=\begin{pmatrix} 3/4 &amp; -2 &amp; -8 &amp; 10 \\ 0 &amp; 2/3 &amp; 29 &amp; 2 \\ 0 &amp; 0 &amp; -1 &amp; 3 \\ 0 &amp; 0 &amp; 0 &amp; 6 \end{pmatrix}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Nilai eigen adalah akar-akar \(\det(\lambda I-A)=0\); hitung determinan sesuai ukuran dan bentuk matriksnya (rumus \(ad-bc\), aturan Sarrus, atau ekspansi kofaktor), lalu faktorkan polinomialnya.</div>
+  <article class="soal" id="no-3a">
+    <div class="soal-head"><h2>No. 3a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan nilai eigen berikut:</p>
+<p>\(A=\begin{pmatrix} 5 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-4">
-    <div class="soal-head"><h2>No. 4</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan nilai eigen dan vektor eigen berikut:
-    <ol type="a"><li><p>\(A=\begin{pmatrix} 5 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\)</p></li><li><p>\(B=\begin{pmatrix} 0 &amp; 1 &amp; -2 \\ 1 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 3 \end{pmatrix}\)</p></li><li><p>\(C=\begin{pmatrix} 0 &amp; -1 &amp; -3 \\ 2 &amp; 3 &amp; 3 \\ -2 &amp; 1 &amp; 1 \end{pmatrix}\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Bentuk \(\lambda I-A\), hitung \(\det(\lambda I-A)\) dan faktorkan untuk mendapatkan nilai eigen; untuk tiap nilai eigen, selesaikan \((\lambda I-A)x=0\) dengan OBE dan tulis penyelesaiannya dengan parameter \(t\neq 0\).</div>
+  <article class="soal" id="no-3b">
+    <div class="soal-head"><h2>No. 3b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan nilai eigen berikut:</p>
+<p>\(B=\begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 4 &amp; -17 &amp; 8 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-3c">
+    <div class="soal-head"><h2>No. 3c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan nilai eigen berikut:</p>
+<p>\(C=\begin{pmatrix} 3/4 &amp; -2 &amp; -8 &amp; 10 \\ 0 &amp; 2/3 &amp; 29 &amp; 2 \\ 0 &amp; 0 &amp; -1 &amp; 3 \\ 0 &amp; 0 &amp; 0 &amp; 6 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4a">
+    <div class="soal-head"><h2>No. 4a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan nilai eigen dan vektor eigen berikut:</p>
+<p>\(A=\begin{pmatrix} 5 &amp; 2 \\ 3 &amp; 4 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4b">
+    <div class="soal-head"><h2>No. 4b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan nilai eigen dan vektor eigen berikut:</p>
+<p>\(B=\begin{pmatrix} 0 &amp; 1 &amp; -2 \\ 1 &amp; 2 &amp; 1 \\ 1 &amp; 0 &amp; 3 \end{pmatrix}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4c">
+    <div class="soal-head"><h2>No. 4c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan nilai eigen dan vektor eigen berikut:</p>
+<p>\(C=\begin{pmatrix} 0 &amp; -1 &amp; -3 \\ 2 &amp; 3 &amp; 3 \\ -2 &amp; 1 &amp; 1 \end{pmatrix}\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>

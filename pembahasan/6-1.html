@@ -43,7 +43,11 @@ h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-h
 h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
 h3 { font-size: 15px; margin: 2px 0 0; }
 p { margin: 0; }
-.intro { color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+.intro:not(:empty) { background: var(--paper); border: var(--border-thin, 1px solid var(--rule)); border-left: 5px solid var(--biru); border-radius: var(--radius-md, 10px); padding: 16px 18px; }
+.intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head, var(--font-display)); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+.intro i, .intro em { font-style: normal; }
+.intro mjx-container { margin: 0 0.16em; }
 nav.nomor { display: flex; flex-wrap: wrap; gap: 6px; }
 nav.nomor a { font: 500 14px var(--font-mono); color: var(--biru); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; min-width: 40px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; }
 nav.nomor a:hover, nav.nomor a:focus-visible { border-color: var(--biru); }

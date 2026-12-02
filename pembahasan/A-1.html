@@ -43,7 +43,11 @@ h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-h
 h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
 h3 { font-size: 15px; margin: 2px 0 0; }
 p { margin: 0; }
-.intro { color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+.intro:not(:empty) { background: var(--paper); border: var(--border-thin, 1px solid var(--rule)); border-left: 5px solid var(--biru); border-radius: var(--radius-md, 10px); padding: 16px 18px; }
+.intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head, var(--font-display)); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+.intro i, .intro em { font-style: normal; }
+.intro mjx-container { margin: 0 0.16em; }
 nav.nomor { display: flex; flex-wrap: wrap; gap: 6px; }
 nav.nomor a { font: 500 14px var(--font-mono); color: var(--biru); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; min-width: 40px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; }
 nav.nomor a:hover, nav.nomor a:focus-visible { border-color: var(--biru); }
@@ -123,14 +127,101 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1a">1a</a><a href="#no-1b">1b</a><a href="#no-1c">1c</a><a href="#no-1d">1d</a><a href="#no-1e">1e</a><a href="#no-1f">1f</a><a href="#no-1g">1g</a><a href="#no-1h">1h</a><a href="#no-1i">1i</a><a href="#no-1j">1j</a><a href="#no-1k">1k</a><a href="#no-1l">1l</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7a">7a</a><a href="#no-7b">7b</a><a href="#no-7c">7c</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a></nav>
   <div class="intro"><p><i>Bilangan kompleks berbentuk \(z=a+bi\) dengan \(a,b\in\mathbb{R}\) dan \(i^2=-1\); \(a=\operatorname{Re}(z)\) disebut bagian real dan \(b=\operatorname{Im}(z)\) bagian imajiner. Penjumlahan dan perkalian dilakukan seperti pada suku banyak biasa, dengan \(i^2\) diganti \(-1\). Konjugat \(\overline{z}=a-bi\) dan modulus \(|z|=\sqrt{a^2+b^2}\) memenuhi \(z\overline{z}=|z|^2\), \(\overline{z}=z\) bila dan hanya bila \(z\) real, serta \(z+\overline{z}=2\operatorname{Re}(z)\). Pembagian dilakukan dengan mengalikan pembilang dan penyebut dengan konjugat penyebut, sebab \((c+di)(c-di)=c^2+d^2\) real. Pangkat \(i\) berulang tiap \(4\): \(i^1=i\), \(i^2=-1\), \(i^3=-i\), \(i^4=1\), sehingga \(i^n\) ditentukan oleh sisa \(n\) dibagi \(4\). Secara geometri, \(|z-z_0|\) adalah jarak titik \(z\) ke titik \(z_0\) di bidang kompleks.</i></p></div>
 
-  <article class="soal" id="no-1">
-    <div class="soal-head"><h2>No. 1</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Hitunglah:
-    <ol type="a"><li><p>\((4-3i)+(-8+2i)\)</p></li><li><p>\((6-2i)-(2-5i)\)</p></li><li><p>\((3+4i)(2-5i)\)</p></li><li><p>\((2-i)(-3+2i)(5-4i)\)</p></li><li><p>\(3(-1+4i)-2(7-i)\)</p></li><li><p>\((-2+i)\big(2(1+i)-3(-1+i)\big)\)</p></li><li><p>\(\dfrac{2-3i}{4-i}\)</p></li><li><p>\(\dfrac{5+5i}{3-4i}+\dfrac{20}{4+3i}\)</p></li><li><p>\(\dfrac{3i^{30}-i^{19}}{-1+2i}\)</p></li><li><p>\(\dfrac{i^4+i^9+i^{16}}{2-i^5+i^{10}-i^{15}}\)</p></li><li><p>\(\dfrac{(2+i)(3-2i)(1+2i)}{(1-i)^2}\)</p></li><li><p>\((-1+2i)^2\left(\dfrac{4}{1-i}+\dfrac{2-i}{1+i}\right)\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Jumlah, selisih, dan hasil kali dikerjakan dengan \(i^2=-1\); untuk pembagian, kalikan pembilang dan penyebut dengan konjugat penyebut; untuk pangkat \(i\), lihat sisa pangkat dibagi \(4\).</div>
+  <article class="soal" id="no-1a">
+    <div class="soal-head"><h2>No. 1a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((4-3i)+(-8+2i)\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1b">
+    <div class="soal-head"><h2>No. 1b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((6-2i)-(2-5i)\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1c">
+    <div class="soal-head"><h2>No. 1c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((3+4i)(2-5i)\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1d">
+    <div class="soal-head"><h2>No. 1d</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((2-i)(-3+2i)(5-4i)\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1e">
+    <div class="soal-head"><h2>No. 1e</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(3(-1+4i)-2(7-i)\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1f">
+    <div class="soal-head"><h2>No. 1f</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((-2+i)\big(2(1+i)-3(-1+i)\big)\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1g">
+    <div class="soal-head"><h2>No. 1g</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\dfrac{2-3i}{4-i}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1h">
+    <div class="soal-head"><h2>No. 1h</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\dfrac{5+5i}{3-4i}+\dfrac{20}{4+3i}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1i">
+    <div class="soal-head"><h2>No. 1i</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\dfrac{3i^{30}-i^{19}}{-1+2i}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1j">
+    <div class="soal-head"><h2>No. 1j</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\dfrac{i^4+i^9+i^{16}}{2-i^5+i^{10}-i^{15}}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1k">
+    <div class="soal-head"><h2>No. 1k</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\dfrac{(2+i)(3-2i)(1+2i)}{(1-i)^2}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-1l">
+    <div class="soal-head"><h2>No. 1l</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((-1+2i)^2\left(\dfrac{4}{1-i}+\dfrac{2-i}{1+i}\right)\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
@@ -180,11 +271,26 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-7">
-    <div class="soal-head"><h2>No. 7</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Nyatakan dalam grafik himpunan semua nilai \(z\) yang memenuhi
-    <ol type="a"><li><p>\(|z|=1\)</p></li><li><p>\(|z-1|=2\)</p></li><li><p>\(|z-i|=3\).</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Ingat bahwa \(|z-z_0|\) adalah jarak titik \(z\) ke titik \(z_0\); jadi \(|z-z_0|=r\) adalah lingkaran dengan pusat \(z_0\) dan jari-jari \(r\).</div>
+  <article class="soal" id="no-7a">
+    <div class="soal-head"><h2>No. 7a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Nyatakan dalam grafik himpunan semua nilai \(z\) yang memenuhi</p>
+<p>\(|z|=1\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-7b">
+    <div class="soal-head"><h2>No. 7b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Nyatakan dalam grafik himpunan semua nilai \(z\) yang memenuhi</p>
+<p>\(|z-1|=2\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-7c">
+    <div class="soal-head"><h2>No. 7c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Nyatakan dalam grafik himpunan semua nilai \(z\) yang memenuhi</p>
+<p>\(|z-i|=3\).</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>

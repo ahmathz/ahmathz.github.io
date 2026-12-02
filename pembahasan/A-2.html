@@ -43,7 +43,11 @@ h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-h
 h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
 h3 { font-size: 15px; margin: 2px 0 0; }
 p { margin: 0; }
-.intro { color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+.intro:not(:empty) { background: var(--paper); border: var(--border-thin, 1px solid var(--rule)); border-left: 5px solid var(--biru); border-radius: var(--radius-md, 10px); padding: 16px 18px; }
+.intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head, var(--font-display)); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+.intro i, .intro em { font-style: normal; }
+.intro mjx-container { margin: 0 0.16em; }
 nav.nomor { display: flex; flex-wrap: wrap; gap: 6px; }
 nav.nomor a { font: 500 14px var(--font-mono); color: var(--biru); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; min-width: 40px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; }
 nav.nomor a:hover, nav.nomor a:focus-visible { border-color: var(--biru); }
@@ -123,7 +127,7 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1a">1a</a><a href="#no-1b">1b</a><a href="#no-1c">1c</a><a href="#no-1d">1d</a><a href="#no-1e">1e</a><a href="#no-1f">1f</a><a href="#no-1g">1g</a><a href="#no-1h">1h</a><a href="#no-2a">2a</a><a href="#no-2b">2b</a><a href="#no-2c">2c</a><a href="#no-2d">2d</a><a href="#no-2e">2e</a><a href="#no-2f">2f</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6a">6a</a><a href="#no-6b">6b</a><a href="#no-6c">6c</a><a href="#no-6d">6d</a><a href="#no-6e">6e</a><a href="#no-6f">6f</a><a href="#no-6g">6g</a><a href="#no-6h">6h</a><a href="#no-6i">6i</a><a href="#no-7a">7a</a><a href="#no-7b">7b</a><a href="#no-7c">7c</a><a href="#no-7d">7d</a><a href="#no-7e">7e</a><a href="#no-7f">7f</a><a href="#no-7g">7g</a><a href="#no-7h">7h</a><a href="#no-8">8</a><a href="#no-9">9</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1a">1a</a><a href="#no-1b">1b</a><a href="#no-1c">1c</a><a href="#no-1d">1d</a><a href="#no-1e">1e</a><a href="#no-1f">1f</a><a href="#no-1g">1g</a><a href="#no-1h">1h</a><a href="#no-2a">2a</a><a href="#no-2b">2b</a><a href="#no-2c">2c</a><a href="#no-2d">2d</a><a href="#no-2e">2e</a><a href="#no-2f">2f</a><a href="#no-3">3</a><a href="#no-4a">4a</a><a href="#no-4b">4b</a><a href="#no-4c">4c</a><a href="#no-4d">4d</a><a href="#no-4e">4e</a><a href="#no-4f">4f</a><a href="#no-4g">4g</a><a href="#no-4h">4h</a><a href="#no-4i">4i</a><a href="#no-5">5</a><a href="#no-6a">6a</a><a href="#no-6b">6b</a><a href="#no-6c">6c</a><a href="#no-6d">6d</a><a href="#no-6e">6e</a><a href="#no-6f">6f</a><a href="#no-6g">6g</a><a href="#no-6h">6h</a><a href="#no-6i">6i</a><a href="#no-7a">7a</a><a href="#no-7b">7b</a><a href="#no-7c">7c</a><a href="#no-7d">7d</a><a href="#no-7e">7e</a><a href="#no-7f">7f</a><a href="#no-7g">7g</a><a href="#no-7h">7h</a><a href="#no-8">8</a><a href="#no-9">9</a></nav>
   <div class="intro"><p><i>Bilangan kompleks \(z=a+bi\neq0\) dapat ditulis dalam bentuk kutub \(z=r\cis\theta=r(\cos\theta+i\sin\theta)=re^{i\theta}\) dengan modulus \(r=|z|=\sqrt{a^2+b^2}\) dan argumen \(\theta\) yang memenuhi \(\cos\theta=\frac{a}{r}\), \(\sin\theta=\frac{b}{r}\). Argumen utama \(\theta=\Arg z\) dipilih pada \(-\pi&lt;\theta\leq\pi\); karena \(\tan\theta=\frac{b}{a}\) hanya menentukan \(\theta\) sampai kelipatan \(\pi\), kuadran \(z\) harus diperiksa. Untuk \(z_1=r_1\cis\theta_1\) dan \(z_2=r_2\cis\theta_2\) berlaku \(z_1z_2=r_1r_2\cis(\theta_1+\theta_2)\) dan \(\dfrac{z_1}{z_2}=\dfrac{r_1}{r_2}\cis(\theta_1-\theta_2)\). Teorema De Moivre: \(z^n=r^n\cis(n\theta)\) untuk bilangan bulat \(n\). Akar ke-\(n\) dari \(z=r\cis\theta\) ada \(n\) buah, yaitu \(w_k=r^{1/n}\cis\dfrac{\theta+2\pi k}{n}\), \(k=0,1,\dots,n-1\), yang terletak pada lingkaran berjari-jari \(r^{1/n}\) dan menjadi titik-titik sudut segi-\(n\) beraturan.</i></p></div>
 
   <article class="soal" id="no-1a">
@@ -247,11 +251,74 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="kontrol"></div>
   </article>
 
-  <article class="soal" id="no-4">
-    <div class="soal-head"><h2>No. 4</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Hitunglah:
-    <ol type="a"><li><p>\((5\cis 20^\circ)(3\cis 40^\circ)\)</p></li><li><p>\((2\cis 50^\circ)^6\)</p></li><li><p>\(\dfrac{(8\cis 40^\circ)^3}{(2\cis 60^\circ)^2}\)</p></li><li><p>\(\dfrac{\left(3e^{\frac{\pi}{6}i}\right)\left(2e^{-\frac{5\pi}{4}i}\right)\left(6e^{\frac{5\pi}{3}i}\right)}{\left(4e^{\frac{2\pi}{3}i}\right)^2}\)</p></li><li><p>\(\left(\dfrac{1+\sqrt{3}i}{1-\sqrt{3}i}\right)^{10}\)</p></li><li><p>\(\left(\dfrac{\sqrt{3}-i}{\sqrt{3}+i}\right)^4\left(\dfrac{1+i}{1-i}\right)^5\)</p></li><li><p>\((1+i)^{12}\)</p></li><li><p>\(\left(\frac{1}{\sqrt{2}}-\frac{1}{\sqrt{2}}i\right)^{-6}\)</p></li><li><p>\(\left(\frac{1}{2}\sqrt{3}-\frac{1}{2}i\right)^5\)</p></li></ol></p></div>
-    <div class="petunjuk" hidden><b>Petunjuk:</b> Ubah ke bentuk kutub, lalu kalikan modulusnya dan jumlahkan sudutnya (pangkat \(n\): modulus dipangkatkan \(n\), sudut dikalikan \(n\)).</div>
+  <article class="soal" id="no-4a">
+    <div class="soal-head"><h2>No. 4a</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((5\cis 20^\circ)(3\cis 40^\circ)\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4b">
+    <div class="soal-head"><h2>No. 4b</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((2\cis 50^\circ)^6\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4c">
+    <div class="soal-head"><h2>No. 4c</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\dfrac{(8\cis 40^\circ)^3}{(2\cis 60^\circ)^2}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4d">
+    <div class="soal-head"><h2>No. 4d</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\dfrac{\left(3e^{\frac{\pi}{6}i}\right)\left(2e^{-\frac{5\pi}{4}i}\right)\left(6e^{\frac{5\pi}{3}i}\right)}{\left(4e^{\frac{2\pi}{3}i}\right)^2}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4e">
+    <div class="soal-head"><h2>No. 4e</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\left(\dfrac{1+\sqrt{3}i}{1-\sqrt{3}i}\right)^{10}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4f">
+    <div class="soal-head"><h2>No. 4f</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\left(\dfrac{\sqrt{3}-i}{\sqrt{3}+i}\right)^4\left(\dfrac{1+i}{1-i}\right)^5\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4g">
+    <div class="soal-head"><h2>No. 4g</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\((1+i)^{12}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4h">
+    <div class="soal-head"><h2>No. 4h</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\left(\frac{1}{\sqrt{2}}-\frac{1}{\sqrt{2}}i\right)^{-6}\)</p></div>
+    <div class="langkah-list"></div>
+    <div class="kontrol"></div>
+  </article>
+
+  <article class="soal" id="no-4i">
+    <div class="soal-head"><h2>No. 4i</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Hitunglah:</p>
+<p>\(\left(\frac{1}{2}\sqrt{3}-\frac{1}{2}i\right)^5\)</p></div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>

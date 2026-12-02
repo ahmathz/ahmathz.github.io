@@ -43,7 +43,11 @@ h1 { font-family: var(--font-display); font-size: clamp(28px, 5vw, 40px); line-h
 h2 { font-family: var(--font-display); font-size: 22px; margin: 0; }
 h3 { font-size: 15px; margin: 2px 0 0; }
 p { margin: 0; }
-.intro { color: var(--muted); font-size: 15px; display: grid; gap: 8px; }
+.intro { color: var(--ink); font-size: 15.5px; line-height: 1.72; display: grid; gap: 10px; }
+.intro:not(:empty) { background: var(--paper); border: var(--border-thin, 1px solid var(--rule)); border-left: 5px solid var(--biru); border-radius: var(--radius-md, 10px); padding: 16px 18px; }
+.intro:not(:empty)::before { content: "Ringkasan materi"; font-family: var(--font-head, var(--font-display)); font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--biru); }
+.intro i, .intro em { font-style: normal; }
+.intro mjx-container { margin: 0 0.16em; }
 nav.nomor { display: flex; flex-wrap: wrap; gap: 6px; }
 nav.nomor a { font: 500 14px var(--font-mono); color: var(--biru); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; min-width: 40px; text-align: center; background: var(--paper); font-variant-numeric: tabular-nums; }
 nav.nomor a:hover, nav.nomor a:focus-visible { border-color: var(--biru); }
@@ -123,7 +127,7 @@ footer { font-size: 13px; color: var(--muted); }
     <div class="galat" id="galat" hidden></div>
   </section>
 
-  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1a">1a</a><a href="#no-1b">1b</a><a href="#no-1c">1c</a><a href="#no-1d">1d</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a><a href="#no-15">15</a><a href="#no-16">16</a><a href="#no-17">17</a><a href="#no-18">18</a><a href="#no-19">19</a><a href="#no-20">20</a><a href="#no-21">21</a><a href="#no-22">22</a><a href="#no-23">23</a><a href="#no-24">24</a><a href="#no-25">25</a><a href="#no-26">26</a><a href="#no-27">27</a><a href="#no-28">28</a><a href="#no-29">29</a><a href="#no-30">30</a><a href="#no-31">31</a><a href="#no-32">32</a><a href="#no-33">33</a><a href="#no-34">34</a><a href="#no-35a">35a</a><a href="#no-35b">35b</a></nav>
+  <nav class="nomor" aria-label="Nomor soal"><a href="#no-1">1</a><a href="#no-2">2</a><a href="#no-3">3</a><a href="#no-4">4</a><a href="#no-5">5</a><a href="#no-6">6</a><a href="#no-7">7</a><a href="#no-8">8</a><a href="#no-9">9</a><a href="#no-10">10</a><a href="#no-11">11</a><a href="#no-12">12</a><a href="#no-13">13</a><a href="#no-14">14</a><a href="#no-15">15</a><a href="#no-16">16</a><a href="#no-17">17</a><a href="#no-18">18</a><a href="#no-19">19</a><a href="#no-20">20</a><a href="#no-21">21</a><a href="#no-22">22</a><a href="#no-23">23</a><a href="#no-24">24</a><a href="#no-25">25</a><a href="#no-26">26</a><a href="#no-27">27</a><a href="#no-28">28</a><a href="#no-29">29</a><a href="#no-30">30</a><a href="#no-31">31</a><a href="#no-32">32</a><a href="#no-33">33</a><a href="#no-34">34</a><a href="#no-35a">35a</a><a href="#no-35b">35b</a></nav>
   <div class="intro"><p><i>Ingat bahwa pada suatu interval terbuka, \(f'&gt;0\) berarti \(f\) naik, \(f'&lt;0\) berarti \(f\) turun, \(f''&gt;0\) berarti \(f\) cekung ke atas, dan \(f''&lt;0\) berarti \(f\) cekung ke bawah. Titik belok adalah titik pada grafik (dengan \(f\) kontinu) tempat kecekungan berubah. Interval naik/turun boleh ditulis tertutup di ujung yang termasuk domain karena \(f\) kontinu di sana.<br> Aturan turunan yang sering dipakai: aturan perkalian \((uv)'=u'v+uv'\); aturan pembagian \(\left(\frac{u}{v}\right)'=\frac{u'v-uv'}{v^2}\); aturan rantai \(\frac{d}{dx}f(u)=f'(u)\cdot\frac{du}{dx}\) dengan \(u\) fungsi dalam.</i>
 <div class="tengah"><div class="gambar"><img src="g/e7ada0d91fef5735.svg" alt="gambar" loading="lazy" style="width:275px"></div>
 &emsp;
@@ -132,34 +136,11 @@ footer { font-size: 13px; color: var(--muted); }
 <div class="gambar"><img src="g/1b10f3c9685a2d17.svg" alt="gambar" loading="lazy" style="width:233px"></div></div>
 <i>Untuk Soal 1 dan 2 merujuk pada grafik fungsi pada Gambar 5.24</i></p></div>
 
-  <article class="soal" id="no-1a">
-    <div class="soal-head"><h2>No. 1a</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan interval terbuka paling panjang yang fungsinya:</p>
-<p>naik</p></div>
-    <div class="langkah-list"></div>
-    <div class="kontrol"></div>
-  </article>
-
-  <article class="soal" id="no-1b">
-    <div class="soal-head"><h2>No. 1b</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan interval terbuka paling panjang yang fungsinya:</p>
-<p>turun</p></div>
-    <div class="langkah-list"></div>
-    <div class="kontrol"></div>
-  </article>
-
-  <article class="soal" id="no-1c">
-    <div class="soal-head"><h2>No. 1c</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan interval terbuka paling panjang yang fungsinya:</p>
-<p>cekung ke atas</p></div>
-    <div class="langkah-list"></div>
-    <div class="kontrol"></div>
-  </article>
-
-  <article class="soal" id="no-1d">
-    <div class="soal-head"><h2>No. 1d</h2><div class="kata-kunci"></div></div>
-    <div class="teks"><p>Tentukan interval terbuka paling panjang yang fungsinya:</p>
-<p>cekung ke bawah</p></div>
+  <article class="soal" id="no-1">
+    <div class="soal-head"><h2>No. 1</h2><div class="kata-kunci"></div></div>
+    <div class="teks"><p>Tentukan interval terbuka paling panjang yang fungsinya:
+    <ol type="a"><li><p>naik</p></li><li><p>turun</p></li><li><p>cekung ke atas</p></li><li><p>cekung ke bawah</p></li></ol></p></div>
+    <div class="petunjuk" hidden><b>Petunjuk:</b> Naik/turun dibaca dari arah grafik (kiri ke kanan); cekung ke atas berbentuk \(\cup\), cekung ke bawah berbentuk \(\cap\).</div>
     <div class="langkah-list"></div>
     <div class="kontrol"></div>
   </article>
