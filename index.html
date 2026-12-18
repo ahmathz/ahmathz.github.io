@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta property="og:type" content="website">
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:type" content="website">
 <meta property="og:site_name" content="AHmathZ">
 <meta property="og:locale" content="id_ID">
 <meta property="og:title" content="Kalkulator Harga AHmathZ">
@@ -10,118 +10,87 @@
 <meta property="og:image:alt" content="AHmathZ: Kalkulator Harga Les">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Kalkulator harga les AHmathZ: hitung biaya les matematika dan kalkulus sesuai kebutuhanmu.">
-</head><body>
 <title>Kalkulator Harga AHmathZ</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ds.css">
 <style>
 /* Gaya poster/stiker satu tema terang (sengaja tidak ikut mode gelap). Kiri: langkah 01-05 berupa chip dan kartu tebal. Kanan: nota (struk) perkiraan biaya yang menempel. */
-:root {
-  color-scheme: light;
-  --cream: #EEF5FC;
-  --ink: #1B2A3C;
-  --pink: #8DBBEA;
-  --pink-soft: #D6E6F7;
-  --lime: #BCD7F5;
-  --lime-soft: #E3EEFA;
-  --white: #FFFFFF;
-  --muted: #5F6C7B;
-  --paper: #FBFDFF;
-  --head: "Unbounded", "Arial Black", system-ui, sans-serif;
-  --body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Space Mono", ui-monospace, Menlo, monospace;
-  --b: 2.5px solid var(--ink);
-}
 * { box-sizing: border-box; }
 body {
-  background: var(--cream);
-  color: var(--ink);
-  font-family: var(--body);
   font-size: 15.5px;
   line-height: 1.5;
-  padding-block: 20px 48px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-.wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
 
-.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.logo { font-family: var(--head); font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
-.logo span { background: var(--ink); color: var(--lime); padding: 1px 6px; border-radius: 6px; margin: 0 2px; }
-.top small { font-weight: 500; color: var(--muted); }
-.menu{display:flex;flex-wrap:wrap;gap:8px}
-.menu a{font-weight:700;font-size:13.5px;line-height:1.3;color:var(--ink);text-decoration:none;background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:6px 13px;min-height:36px;display:inline-flex;align-items:center}
-.menu a:hover{background:var(--pink-soft)}
-.menu a[aria-current="page"]{background:var(--pink);box-shadow:3px 3px 0 var(--ink)}
-@media (max-width:480px){div.contact{grid-template-columns:1fr}div.ct strong{overflow-wrap:normal;word-break:normal}}
-@media (max-width:560px){.menu{flex-wrap:nowrap;overflow-x:auto;width:100%;padding:2px 2px 8px;scrollbar-width:none}.menu a{white-space:nowrap;flex:none;min-height:40px}}
-
-
-.hero { position: relative; background: var(--pink); border: var(--b); border-radius: 22px; padding: clamp(22px, 5vw, 44px); box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
-.hero h1 { font-family: var(--head); font-weight: 800; font-size: clamp(30px, 6.4vw, 60px); line-height: 1.02; letter-spacing: -.03em; margin: 0; max-width: 15ch; text-wrap: balance; position: relative; }
-.hero p { margin: 14px 0 0; max-width: 48ch; font-size: 17px; font-weight: 500; position: relative; }
-.hero .formula { position: absolute; right: 0; bottom: -18px; font-family: var(--mono); font-size: clamp(54px, 11vw, 120px); font-weight: 700; color: var(--ink); opacity: .1; pointer-events: none; white-space: nowrap; }
-.stickers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; position: relative; }
-.sticker { font-weight: 800; font-size: 13.5px; line-height: 1.35; background: var(--lime); border: var(--b); border-radius: 18px; padding: 6px 14px; transform: rotate(-2deg); max-width: 100%; overflow-wrap: anywhere; }
+.hero { position: relative; background: var(--blue-400); border: var(--border-thick); border-radius: var(--radius-xl); padding: clamp(16px, 2.8vw, 24px) clamp(18px, 3.2vw, 30px); box-shadow: var(--shadow-hero); overflow: hidden; }
+.hero h1 { font-family: var(--font-head); font-weight: 800; font-size: clamp(23px, 3.6vw, 36px); line-height: 1.08; letter-spacing: -.03em; margin: 0; max-width: 24ch; text-wrap: balance; position: relative; }
+.hero p { margin: 8px 0 0; max-width: 58ch; font-size: 15px; font-weight: 500; position: relative; }
+.hero .formula { position: absolute; right: 10px; bottom: -14px; font-family: var(--font-mono); font-size: clamp(44px, 8vw, 84px); font-weight: 700; color: var(--ink); opacity: .1; pointer-events: none; white-space: nowrap; }
+.stickers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; position: relative; }
+.sticker { font-weight: 800; font-size: 12px; line-height: 1.35; background: var(--blue-200); border: var(--border-thin); border-radius: var(--radius-lg); padding: 4px 11px; transform: rotate(-2deg); max-width: 100%; overflow-wrap: anywhere; }
 .sticker:nth-child(2) { background: var(--white); transform: rotate(1.5deg); }
 .sticker:nth-child(3) { background: var(--cream); transform: rotate(-1deg); }
-.sticker:nth-child(4) { background: var(--pink-soft); transform: rotate(1deg); }
+.sticker:nth-child(4) { background: var(--blue-100); transform: rotate(1deg); }
 
 .main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); gap: 28px; align-items: start; }
 .steps { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
-.step { background: var(--white); border: var(--b); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.step { background: var(--white); border: var(--border-thick); border-radius: var(--radius-lg); padding: 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .step-h { display: flex; align-items: center; gap: 12px; }
-.num { font-family: var(--head); font-weight: 800; font-size: 14px; background: var(--ink); color: var(--lime); border-radius: 10px; padding: 6px 9px; line-height: 1; }
-.step h2 { font-family: var(--head); font-weight: 600; font-size: 18px; letter-spacing: -.01em; margin: 0; }
+.num { font-family: var(--font-head); font-weight: 800; font-size: 14px; background: var(--ink); color: var(--blue-200); border-radius: var(--radius-sm); padding: 6px 9px; line-height: 1; }
+.step h2 { font-family: var(--font-head); font-weight: 600; font-size: 18px; letter-spacing: -.01em; margin: 0; }
 .hint { margin: 0; font-size: 13.5px; color: var(--muted); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { position: relative; }
 .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
-.chip span { border: var(--b); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; background: var(--white); line-height: 1.3; min-height: 40px; display: flex; align-items: center; transition: transform .12s; }
+.chip span { border: var(--border-thick); border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: 14px; background: var(--white); line-height: 1.3; min-height: 40px; display: flex; align-items: center; transition: transform .12s; }
 .chip:hover span { transform: translateY(-1px); }
-.chip input:checked + span { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
+.chip input:checked + span { background: var(--blue-400); box-shadow: var(--shadow-chip); }
 .chip input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
 .chip input:disabled { cursor: not-allowed; }
 .chip input:disabled + span { opacity: .35; }
 .chip.big span { font-size: 15px; padding: 11px 16px; min-height: 46px; }
+.more-btn { align-self: flex-start; font-family: var(--font-body); font-weight: 700; font-size: 13.5px; color: var(--ink); background: var(--blue-50); border: var(--border-thin); border-radius: 999px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+.more-btn:hover { background: var(--blue-100); }
 
 .packs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .pack { position: relative; }
 .pack input { position: absolute; inset: 0; opacity: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; z-index: 1; }
-.pack .card { height: 100%; border: var(--b); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--cream); transition: transform .12s; }
+.pack .card { height: 100%; border: var(--border-thick); border-radius: var(--radius-md); padding: 16px; display: flex; flex-direction: column; gap: 8px; background: var(--cream); transition: transform .12s; }
 .pack:hover .card { transform: translateY(-2px); }
-.pack b { font-family: var(--head); font-weight: 800; font-size: 17px; letter-spacing: -.02em; line-height: 1.15; }
-.pack .meta { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.pack b { font-family: var(--font-head); font-weight: 800; font-size: 17px; letter-spacing: -.02em; line-height: 1.15; }
+.pack .meta { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; }
 .pack .desc { font-size: 13.5px; color: var(--muted); }
-.pack .tag { align-self: flex-start; font-size: 11.5px; font-weight: 800; background: #FFD2AD; color: #1B2A3C; border: 2px solid #1B2A3C; border-radius: 999px; padding: 3px 9px; white-space: nowrap; line-height: 1.3; }
-.pack input:checked + .card { background: var(--lime); box-shadow: 5px 5px 0 var(--ink); transform: translate(-2px, -2px); }
+.pack .tag { align-self: flex-start; font-size: 11.5px; font-weight: 800; background: var(--peach); color: var(--ink); border: var(--border-thin); border-radius: 999px; padding: 3px 9px; white-space: nowrap; line-height: 1.3; }
+.pack .tag.tag-neutral { background: var(--white); }
+.pack input:checked + .card { background: var(--blue-200); box-shadow: var(--shadow-card); transform: translate(-2px, -2px); }
 .pack input:checked + .card .desc { color: var(--ink); }
 .pack input:focus-visible + .card { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 .pair { display: flex; flex-wrap: wrap; gap: 20px; }
 .pair > div { flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.lbl { font-family: var(--mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.lbl { font-family: var(--font-mono); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
 
 .people { display: flex; flex-wrap: wrap; gap: 8px; }
-.person { width: 44px; height: 44px; border: var(--b); border-radius: 50%; background: var(--white); cursor: pointer; font-family: var(--head); font-weight: 800; font-size: 14px; color: var(--ink); display: grid; place-items: center; }
-.person.on { background: var(--pink); }
+.p-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.person { width: 44px; height: 44px; border: var(--border-thick); border-radius: 50%; background: var(--white); cursor: pointer; font-family: var(--font-head); font-weight: 800; font-size: 14px; color: var(--ink); display: grid; place-items: center; }
+.person.on { background: var(--blue-400); box-shadow: var(--shadow-chip); }
 .person:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.p-save { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--blue-600); line-height: 1.2; font-variant-numeric: tabular-nums; min-height: 13px; }
 .mtg { display: flex; flex-direction: column; gap: 8px; }
-.stepper { display: inline-flex; border: var(--b); border-radius: 999px; overflow: hidden; width: fit-content; background: var(--white); }
-.stepper button { width: 46px; min-height: 44px; border: 0; background: var(--lime-soft); font-size: 22px; font-weight: 800; color: var(--ink); cursor: pointer; font-family: var(--body); }
+.stepper { display: inline-flex; border: var(--border-thick); border-radius: 999px; overflow: hidden; width: fit-content; background: var(--white); }
+.stepper button { width: 46px; min-height: 44px; border: 0; background: var(--blue-50); font-size: 22px; font-weight: 800; color: var(--ink); cursor: pointer; font-family: var(--font-body); }
 .stepper button:disabled { opacity: .35; cursor: not-allowed; }
-.stepper output { min-width: 60px; display: grid; place-items: center; font-family: var(--head); font-weight: 800; font-size: 17px; }
+.stepper output { min-width: 60px; display: grid; place-items: center; font-family: var(--font-head); font-weight: 800; font-size: 17px; }
 
 .side { position: sticky; top: 16px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.nota { position: relative; background: var(--paper); padding: 22px 20px 26px; font-family: var(--mono); font-size: 13.5px; filter: drop-shadow(5px 5px 0 var(--ink)); transform: rotate(.6deg); margin-top: 10px; }
+.nota { position: relative; background: var(--paper); padding: 22px 20px 26px; font-family: var(--font-mono); font-size: 13.5px; filter: drop-shadow(5px 5px 0 var(--ink)); transform: rotate(.6deg); margin-top: 10px; }
 .nota::before, .nota::after { content: ""; position: absolute; left: 0; right: 0; height: 10px; background: radial-gradient(circle at 7px 10px, var(--paper) 7px, transparent 7.5px) repeat-x; background-size: 14px 10px; }
 .nota::before { top: -9px; }
 .nota::after { bottom: -9px; transform: rotate(180deg); }
 .nota-h { text-align: center; display: flex; flex-direction: column; gap: 2px; }
-.nota-h b { font-family: var(--head); font-size: 18px; letter-spacing: -.01em; }
+.nota-h b { font-family: var(--font-head); font-size: 18px; letter-spacing: -.01em; }
 .nota-h span { font-size: 12px; color: var(--muted); }
 .cut { border: 0; border-top: 2px dashed var(--ink); margin: 14px 0; opacity: .6; }
 .lines { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 12px; margin: 0; }
@@ -129,25 +98,22 @@ body {
 .lines dd { margin: 0; text-align: right; font-weight: 700; overflow-wrap: anywhere; }
 .total { display: flex; flex-direction: column; gap: 2px; }
 .total .lbl { font-size: 11.5px; }
-.total .big { font-family: var(--head); font-weight: 800; font-size: clamp(30px, 6vw, 40px); letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.was { font-family: var(--head); font-weight: 600; font-size: 17px; color: var(--muted); text-decoration-color: #3A78B8; text-decoration-thickness: 2px; }
-.save { align-self: flex-start; background: var(--lime); border: 2px solid var(--ink); border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: 12.5px; margin-top: 6px; }
+.total .big { font-family: var(--font-head); font-weight: 800; font-size: clamp(30px, 6vw, 40px); letter-spacing: -.03em; line-height: 1.05; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.was { font-family: var(--font-head); font-weight: 600; font-size: 17px; color: var(--muted); text-decoration-color: var(--blue-600); text-decoration-thickness: 2px; }
+.save { align-self: flex-start; background: var(--blue-200); border: var(--border-thin); border-radius: 999px; padding: 2px 10px; font-weight: 700; font-size: 12.5px; margin-top: 6px; }
 .incl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
-.incl li { padding-left: 18px; position: relative; font-family: var(--body); font-size: 13.5px; }
-.incl li::before { content: "+"; position: absolute; left: 0; font-family: var(--mono); font-weight: 700; color: #3A78B8; }
-.warn { margin: 12px 0 0; background: var(--pink-soft); border: 2px solid var(--ink); border-radius: 10px; padding: 9px 11px; font-family: var(--body); font-size: 13.5px; }
+.incl li { padding-left: 18px; position: relative; font-family: var(--font-body); font-size: 13.5px; }
+.incl li::before { content: "+"; position: absolute; left: 0; font-family: var(--font-mono); font-weight: 700; color: var(--blue-600); }
+.warn { margin: 12px 0 0; background: var(--blue-100); border: var(--border-thin); border-radius: var(--radius-sm); padding: 9px 11px; font-family: var(--font-body); font-size: 13.5px; }
 .nota .fine { margin: 10px 0 0; font-size: 11.5px; color: var(--muted); text-align: center; }
 
-.cta { display: flex; justify-content: center; align-items: center; gap: 10px; background: var(--ink); color: var(--lime); text-decoration: none; font-family: var(--head); font-weight: 800; font-size: 16px; border-radius: 999px; padding: 15px 18px; border: var(--b); box-shadow: 4px 4px 0 var(--pink); transition: transform .12s; text-align: center; }
+.cta { display: flex; justify-content: center; align-items: center; gap: 10px; background: var(--ink); color: var(--blue-200); text-decoration: none; font-family: var(--font-head); font-weight: 800; font-size: 16px; border-radius: 999px; padding: 15px 18px; border: var(--border-thick); box-shadow: var(--shadow-cta); transition: transform .12s; text-align: center; }
 .cta:hover { transform: translate(-1px, -1px); }
-.cta:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
-.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.ct { background: var(--white); border: var(--b); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.ct small { font-size: 12px; font-weight: 700; color: var(--muted); }
-.ct strong { font-family: var(--head); font-weight: 600; font-size: 15px; letter-spacing: -.01em; overflow-wrap: anywhere; }
-.ct a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; text-underline-offset: 3px; }
-.ct a:hover { text-decoration: underline; }
-.copy { align-self: flex-start; font-family: var(--body); font-weight: 700; font-size: 12.5px; border: 2px solid var(--ink); background: var(--lime-soft); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; min-height: 30px; }
+.cta:focus-visible { outline: 3px solid var(--blue-400); outline-offset: 3px; }
+.wa-row { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13.5px; color: var(--muted); }
+.wa-row a { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--blue-400); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.copy { font-family: var(--font-body); font-weight: 700; font-size: 12.5px; border: var(--border-thin); background: var(--blue-50); color: var(--ink); border-radius: 999px; padding: 3px 12px; cursor: pointer; min-height: 30px; }
+.copy:hover { background: var(--blue-100); }
 
 .bar { display: none; }
 @media (max-width: 860px) {
@@ -157,23 +123,20 @@ body {
   body { padding-bottom: 100px; }
   .bar {
     display: flex; justify-content: space-between; align-items: center; gap: 12px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
-    background: var(--ink); color: var(--cream); border-top: 3px solid var(--pink);
+    background: var(--ink); color: var(--cream); border-top: 3px solid var(--blue-400);
     padding-top: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   }
   .bar .bl { display: block; font-size: 12px; opacity: .75; }
-  .bar .bp { font-family: var(--head); font-weight: 800; font-size: 20px; }
-  .bar a { background: var(--lime); color: var(--ink); text-decoration: none; font-weight: 800; border-radius: 999px; padding: 10px 16px; white-space: nowrap; }
+  .bar .bp { font-family: var(--font-head); font-weight: 800; font-size: 20px; }
+  .bar a { background: var(--blue-200); color: var(--ink); text-decoration: none; font-weight: 800; border-radius: 999px; padding: 10px 16px; white-space: nowrap; }
   .step { padding: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-
-<div class="wrap">
-  <div class="top">
-    <div class="logo"><span>AH</span>math<span>Z</span></div>
-    <nav class="menu" aria-label="Menu utama"><a href="index.html" aria-current="page">Kalkulator harga</a><a href="pembahasan.html">Pembahasan</a><a href="grafik-5-4.html">Grafik 5.4</a><a href="visualisasi/index.html">Visualisasi</a></nav>
-  </div>
+</head><body>
+<header class="ds-top"><a class="ds-logo" href="index.html" aria-label="AHmathZ, ke beranda"><span>AH</span>math<span>Z</span></a><nav class="ds-nav" aria-label="Menu utama"><a href="index.html" aria-current="page">Kalkulator harga</a><a href="pembahasan.html">Pembahasan</a><a href="grafik-5-4.html">Grafik 5.4</a><a href="visualisasi/index.html">Visualisasi</a></nav></header>
+<main class="ds-shell">
 
   <section class="hero">
     <div class="formula" aria-hidden="true">&int; f(x) dx</div>
@@ -192,6 +155,8 @@ body {
       <section class="step">
         <div class="step-h"><span class="num">01</span><h2>Mata kuliahnya apa?</h2></div>
         <div class="chips" id="mkChips"></div>
+        <div class="chips mk-more" id="mkMore" hidden></div>
+        <button type="button" class="more-btn" id="mkToggle" aria-expanded="false" aria-controls="mkMore">+ 10 matkul lainnya</button>
         <p class="hint">Matkul kamu tidak ada? Chat saja, barangkali bisa dibantu.</p>
       </section>
 
@@ -209,11 +174,11 @@ body {
         <div class="step-h"><span class="num">03</span><h2>Pilih paket</h2></div>
         <div class="packs">
           <label class="pack"><input type="radio" name="paket" value="rutin"><span class="card">
-            <span class="tag">Paling terarah</span>
+            <span class="tag">Paling hemat</span>
             <b>Les Rutin</b><span class="meta">6 pertemuan berurutan</span>
             <span class="desc">Belajar runtut dari awal bab sampai siap ujian, plus try out sebelum hari H.</span></span></label>
           <label class="pack"><input type="radio" name="paket" value="satuan"><span class="card">
-            <span class="tag">Paling fleksibel</span>
+            <span class="tag tag-neutral">Paling fleksibel</span>
             <b>Paket Satuan</b><span class="meta">bayar per pertemuan</span>
             <span class="desc">Buat yang mendadak: besok kuis, minggu depan ujian, atau satu bab yang belum nyambung.</span></span></label>
         </div>
@@ -271,14 +236,15 @@ body {
         <p class="fine">Ini perkiraan. Harga dikonfirmasi lewat chat sebelum mulai.</p>
       </div>
       <a class="cta" id="cta" href="#" target="_blank" rel="noopener">Kirim nota ke WhatsApp &rarr;</a>
-      <div class="contact">
-        <div class="ct"><small>WhatsApp</small><strong><a id="waShow" href="https://wa.me/6285176971148" target="_blank" rel="noopener"></a></strong><button type="button" class="copy" id="copy">Salin nomor</button></div>
-        <div class="ct"><small>TikTok</small><strong><a id="tt" href="https://www.tiktok.com/@ahmathz" target="_blank" rel="noopener"></a></strong><small>Tips &amp; pembahasan soal</small></div><div class="ct"><small>Instagram</small><strong><a href="https://www.instagram.com/belajar.ahmathz/" target="_blank" rel="noopener">belajar.ahmathz</a></strong><small>Info les &amp; materi</small></div>
-        <div class="ct"><small>CV Tutor</small><strong><a href="https://bit.ly/CVAHmathZ" target="_blank" rel="noopener">bit.ly/CVAHmathZ</a></strong><small>Pengalaman mengajar</small></div>
+      <div class="wa-row">
+        <span>WhatsApp: <a id="waShow" href="https://wa.me/6285176971148" target="_blank" rel="noopener">0851-7697-1148</a></span>
+        <button type="button" class="copy" id="copy">Salin nomor</button>
       </div>
     </aside>
   </div>
-</div>
+</main>
+
+<footer class="ds-foot"><!-- Ikon: Font Awesome Free 6.7.2 (CC BY 4.0) --><div class="ds-foot-in"><span class="ds-foot-brand"><a class="ds-logo" href="index.html"><span>AH</span>math<span>Z</span></a> Les Kalkulus dan Matematika, offline di Surabaya dan online</span><nav aria-label="Kontak"><a href="https://wa.me/6285176971148" aria-label="WhatsApp 0851-7697-1148" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>0851-7697-1148</span></a><a href="https://www.tiktok.com/@ahmathz" aria-label="TikTok @ahmathz" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg><span>@ahmathz</span></a><a href="https://www.instagram.com/belajar.ahmathz/" aria-label="Instagram belajar.ahmathz" target="_blank" rel="noopener"><svg viewBox="0 0 448 512" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg><span>belajar.ahmathz</span></a><a href="https://bit.ly/CVAHmathZ" aria-label="CV Tutor AHmathZ" target="_blank" rel="noopener"><svg viewBox="0 0 384 512" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg><span>CV Tutor</span></a></nav></div></footer>
 
 <div class="bar">
   <div><span class="bl">Bayar per orang</span><span class="bp" id="barPrice">-</span></div>
@@ -311,6 +277,7 @@ const T = {
   }
 };
 const MATKUL = ["Kalkulus","Aljabar / Struktur Aljabar 1","Aljabar / Struktur Aljabar 2","Aljabar Linear","Aljabar Linear Elementer","Analisis Real 1","Analisis Real 2","Matematika Diskrit","Matematika Statistika","Metode Matematika","Persamaan Diferensial Biasa","Geometri Analitik","Dasar Pemrograman (Java & Python)","Metode Numerik","Fisika Matematika"];
+const MATKUL_UTAMA = ["Kalkulus","Aljabar Linear","Persamaan Diferensial Biasa","Matematika Diskrit","Matematika Statistika"];
 const PAKET = {
   rutin:   { nama: "Les Rutin", pert: 6, incl: ["6 pertemuan berurutan: konsep dulu, lalu latihan soal","Rekaman dan catatan setiap pertemuan","Boleh tanya lewat chat di luar jam les selama paket berjalan","File latihan soal lengkap dengan pembahasan","Soal ETS/EAS tahun lalu (Kalkulus ITS)","Try out sebelum ujian (request paling lambat H-3)","Kalkulator perhitungan nilai","Jadwal diatur bareng dan bisa digeser"] },
   satuan:  { nama: "Paket Satuan", pert: 1, incl: ["Materi atau latihan soal sesuai kebutuhanmu hari itu","Rekaman dan catatan setiap pertemuan","Boleh tanya lewat chat sampai 24 jam setelah pertemuan","File latihan soal lengkap dengan pembahasan","Soal ETS/EAS tahun lalu (Kalkulus ITS)","Kalkulator perhitungan nilai","Jadwal diatur bareng dan bisa digeser"] },
@@ -351,28 +318,49 @@ function priceFor(n, paket, noDisc) {
 function buildPeople() {
   const box = $("people"); box.innerHTML = "";
   for (let i = 1; i <= 7; i++) {
+    const item = document.createElement("div");
+    item.className = "p-item";
     const b = document.createElement("button");
     b.type = "button"; b.className = "person"; b.textContent = i;
     b.setAttribute("aria-label", i + " mahasiswa");
     b.addEventListener("click", () => { S.n = i; sync(); });
-    box.appendChild(b);
+    const sv = document.createElement("span");
+    sv.className = "p-save";
+    item.append(b, sv);
+    box.appendChild(item);
   }
+}
+
+function setMkMoreOpen(open) {
+  $("mkMore").hidden = !open;
+  $("mkToggle").setAttribute("aria-expanded", open ? "true" : "false");
+  $("mkToggle").textContent = open ? "− Sembunyikan matkul lainnya" : "+ 10 matkul lainnya";
 }
 
 function sync() {
   if (S.paket === "mandiri") { S.mode = "offline"; S.dur = 120; }
   else if (S.dur === 120) S.dur = 90;
   if (S.n > maxN()) S.n = maxN();
+  if (!MATKUL_UTAMA.includes(S.mk) && $("mkMore").hidden) setMkMoreOpen(true);
   document.querySelectorAll('input[name="mk"]').forEach((i) => (i.checked = i.value === S.mk));
   document.querySelectorAll('input[name="status"]').forEach((i) => (i.checked = i.value === S.status));
   document.querySelectorAll('input[name="paket"]').forEach((i) => (i.checked = i.value === S.paket));
   document.querySelectorAll('input[name="mode"]').forEach((i) => { i.checked = i.value === S.mode; i.disabled = S.paket === "mandiri"; });
   document.querySelectorAll('input[name="dur"]').forEach((i) => { i.checked = Number(i.value) === S.dur; i.disabled = S.paket === "mandiri"; });
-  document.querySelectorAll(".person").forEach((b, idx) => {
+  const p1 = priceFor(1);
+  document.querySelectorAll("#people .p-item").forEach((item, idx) => {
     const k = idx + 1;
-    b.classList.toggle("on", k <= S.n);
-    b.hidden = k > maxN();
+    const b = item.querySelector(".person");
+    const sv = item.querySelector(".p-save");
+    item.hidden = k > maxN();
+    b.classList.toggle("on", k === S.n);
     b.setAttribute("aria-pressed", k === S.n ? "true" : "false");
+    if (k === 1) sv.textContent = "solo";
+    else {
+      const pk = priceFor(k);
+      const pct = (p1 && pk && pk < p1) ? Math.round((1 - pk / p1) * 100) : 0;
+      sv.textContent = pct > 0 ? "-" + pct + "%" : "";
+    }
   });
   $("mtgField").hidden = S.paket !== "satuan";
   $("mOut").textContent = S.mtg;
@@ -470,15 +458,19 @@ function updateCta(perStudent, meetings) {
   $("cta").href = "https://wa.me/" + CFG.wa + "?text=" + encodeURIComponent(parts.join(" "));
 }
 
-MATKUL.forEach((m) => {
+function addMkChip(m, container) {
   const l = document.createElement("label"); l.className = "chip";
   const i = document.createElement("input"); i.type = "radio"; i.name = "mk"; i.value = m;
   const s = document.createElement("span"); s.textContent = m;
-  l.append(i, s); $("mkChips").appendChild(l);
-});
+  l.append(i, s); container.appendChild(l);
+}
+MATKUL_UTAMA.forEach((m) => addMkChip(m, $("mkChips")));
+MATKUL.filter((m) => !MATKUL_UTAMA.includes(m)).forEach((m) => addMkChip(m, $("mkMore")));
+$("mkToggle").addEventListener("click", () => setMkMoreOpen($("mkMore").hidden));
+const mkParam = new URLSearchParams(location.search).get("mk");
+if (mkParam && MATKUL.includes(mkParam)) S.mk = mkParam;
 buildPeople();
 $("waShow").textContent = CFG.waShow;
-$("tt").textContent = CFG.tiktok;
 $("tgl").textContent = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
 
 document.querySelectorAll('input[name="mk"]').forEach((i) => i.addEventListener("change", () => { S.mk = i.value; sync(); }));
